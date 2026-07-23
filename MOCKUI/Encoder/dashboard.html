@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCCTEST Portal - Encoder Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans antialiased m-0 p-0">
+
+    <div class="flex h-screen w-screen overflow-hidden">
+        <!-- Direct Embedded MCCTEST Sidebar -->
+        <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0">
+            <div class="p-5 border-b border-slate-800 bg-slate-950">
+                <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> MCCTEST Portal</h1>
+                <p class="text-xs text-slate-400 mt-1">Encoder Office Portal</p>
+            </div>
+            
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+                <a href="encoder-dashboard.html" id="nav-dashboard" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+                <a href="encoder-request-forms.html" id="nav-requests" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-file-lines w-4"></i> Request Forms Reader</a>
+                <a href="encoder-department-clearance.html" id="nav-dept-clearance" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-check-to-slot w-4"></i> Department Clearance</a>
+                <a href="encoder-certificate-gen.html" id="nav-cert-gen" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-certificate w-4"></i> Certificate Generation</a>
+                <a href="encoder-distribution-log.html" id="nav-dist-log" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-truck-ramp-box w-4"></i> Distribution Monitoring</a>
+                <a href="encoder-unified-log.html" id="nav-unified-log" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-layer-group w-4"></i> Unified Monitoring Log</a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs">E</div>
+                    <div class="overflow-hidden"><p class="text-xs font-semibold text-white truncate">Encoder Staff</p><p class="text-[10px] text-slate-400 truncate">encoder@mcctest.edu</p></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">MCCTEST Portal &mdash; Encoder Dashboard</h2>
+                    <p class="text-[11px] text-gray-500">File Name: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">encoder-dashboard.html</code></p>
+                </div>
+                <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full">
+                    <span class="w-2 h-2 mr-1.5 bg-indigo-600 rounded-full inline-block animate-pulse"></span> MCCTEST Encoder System Online
+                </span>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-6 bg-gray-50">
+                <!-- Summary Metrics Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-1">
+                        <div class="flex justify-between items-center text-gray-500 text-xs font-semibold">
+                            <span>Pending Request Forms</span>
+                            <i class="fa-solid fa-file-lines text-indigo-600 text-sm"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-gray-900">14</p>
+                        <p class="text-[10px] text-emerald-600 font-semibold"><i class="fa-solid fa-arrow-up"></i> 3 new today</p>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-1">
+                        <div class="flex justify-between items-center text-gray-500 text-xs font-semibold">
+                            <span>Dept. Clearance Queue</span>
+                            <i class="fa-solid fa-check-to-slot text-indigo-600 text-sm"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-gray-900">28</p>
+                        <p class="text-[10px] text-gray-500">Awaiting department sign-offs</p>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-1">
+                        <div class="flex justify-between items-center text-gray-500 text-xs font-semibold">
+                            <span>Certificates Ready</span>
+                            <i class="fa-solid fa-certificate text-indigo-600 text-sm"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-gray-900">19</p>
+                        <p class="text-[10px] text-indigo-600 font-semibold">Ready for generation</p>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-1">
+                        <div class="flex justify-between items-center text-gray-500 text-xs font-semibold">
+                            <span>Distribution Handouts</span>
+                            <i class="fa-solid fa-truck-ramp-box text-indigo-600 text-sm"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-gray-900">242</p>
+                        <p class="text-[10px] text-gray-500">Tracked logs this cycle</p>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation Modules Card -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm max-w-6xl mx-auto space-y-4">
+                    <div class="border-b pb-3">
+                        <h3 class="text-sm font-bold text-gray-900">MCCTEST Encoder Workflow Modules</h3>
+                        <p class="text-[11px] text-gray-500">Quick access gateways for request forms, department clearance approvals, certificate printing, and monitoring logs.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <a href="encoder-request-forms.html" class="border border-gray-200 hover:border-indigo-500 rounded-xl p-4 transition space-y-2 block bg-white group">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 group-hover:text-indigo-600 transition">Request Forms Reader</h4>
+                            <p class="text-[11px] text-gray-500">Read and verify submitted trainee request forms and documents.</p>
+                        </a>
+
+                        <a href="encoder-department-clearance.html" class="border border-gray-200 hover:border-indigo-500 rounded-xl p-4 transition space-y-2 block bg-white group">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-check-to-slot"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 group-hover:text-indigo-600 transition">Department Clearance</h4>
+                            <p class="text-[11px] text-gray-500">Manage departmental sign-offs and execute approval action gateways.</p>
+                        </a>
+
+                        <a href="encoder-certificate-gen.html" class="border border-gray-200 hover:border-indigo-500 rounded-xl p-4 transition space-y-2 block bg-white group">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 group-hover:text-indigo-600 transition">Certificate Generation</h4>
+                            <p class="text-[11px] text-gray-500">Generate and print official institutional completion certificates.</p>
+                        </a>
+
+                        <a href="encoder-distribution-log.html" class="border border-gray-200 hover:border-indigo-500 rounded-xl p-4 transition space-y-2 block bg-white group">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-truck-ramp-box"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 group-hover:text-indigo-600 transition">Distribution Monitoring</h4>
+                            <p class="text-[11px] text-gray-500">Monitor item handouts, uniforms, and student ID distributions.</p>
+                        </a>
+
+                        <a href="encoder-unified-log.html" class="border border-gray-200 hover:border-indigo-500 rounded-xl p-4 transition space-y-2 block bg-white group">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 group-hover:text-indigo-600 transition">Unified Monitoring Log</h4>
+                            <p class="text-[11px] text-gray-500">Comprehensive centralized audit log across all encoder operations.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

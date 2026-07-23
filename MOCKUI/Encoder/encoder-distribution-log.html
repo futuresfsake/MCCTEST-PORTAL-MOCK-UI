@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCCTEST Portal - Distribution Monitoring Log</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans antialiased m-0 p-0">
+
+    <div class="flex h-screen w-screen overflow-hidden">
+        <!-- Direct Embedded MCCTEST Sidebar -->
+        <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0">
+            <div class="p-5 border-b border-slate-800 bg-slate-950">
+                <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> MCCTEST Portal</h1>
+                <p class="text-xs text-slate-400 mt-1">Encoder Office Portal</p>
+            </div>
+            
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+                <a href="encoder-dashboard.html" id="nav-dashboard" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+                <a href="encoder-request-forms.html" id="nav-requests" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-file-lines w-4"></i> Request Forms Reader</a>
+                <a href="encoder-department-clearance.html" id="nav-dept-clearance" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-check-to-slot w-4"></i> Department Clearance</a>
+                <a href="encoder-certificate-gen.html" id="nav-cert-gen" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-certificate w-4"></i> Certificate Generation</a>
+                <a href="encoder-distribution-log.html" id="nav-dist-log" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow"><i class="fa-solid fa-truck-ramp-box w-4"></i> Distribution Monitoring</a>
+                <a href="encoder-unified-log.html" id="nav-unified-log" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-layer-group w-4"></i> Unified Monitoring Log</a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs">E</div>
+                    <div class="overflow-hidden"><p class="text-xs font-semibold text-white truncate">Encoder Staff</p><p class="text-[10px] text-slate-400 truncate">encoder@mcctest.edu</p></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">MCCTEST Portal &mdash; Distribution Monitoring Log</h2>
+                    <p class="text-[11px] text-gray-500">File Name: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">encoder-distribution-log.html</code></p>
+                </div>
+                <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full">
+                    <span class="w-2 h-2 mr-1.5 bg-indigo-600 rounded-full inline-block animate-pulse"></span> Distribution Gateway Online
+                </span>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-6 bg-gray-50">
+                <!-- Distribution Log Card -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm space-y-4 max-w-6xl mx-auto">
+                    <div class="border-b pb-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900">Trainee Distribution &amp; Release Tracking Log</h3>
+                            <p class="text-[11px] text-gray-500">Monitor and input item handouts, uniform sets, IDs, and certificate releases (Pending vs. Released status).</p>
+                        </div>
+                        <div class="flex items-center gap-2 w-full md:w-auto">
+                            <div class="relative flex-1 md:w-64">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 text-xs">
+                                    <i class="fa-solid fa-search"></i>
+                                </span>
+                                <input type="text" placeholder="Search trainee name or ID..." class="w-full border border-gray-300 rounded-lg pl-8 pr-3 py-1.5 text-xs bg-white font-medium">
+                            </div>
+                            <select class="border border-gray-300 rounded-lg px-3 py-1.5 text-xs bg-white text-gray-700 font-medium">
+                                <option value="all">All Release Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="released">Released</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="bg-gray-100 text-gray-600 uppercase font-semibold border-b">
+                                <tr>
+                                    <th class="p-3">Trainee Name &amp; ID</th>
+                                    <th class="p-3">Program Track</th>
+                                    <th class="p-3">Allocated Items / Package</th>
+                                    <th class="p-3 text-center">Release Status</th>
+                                    <th class="p-3 text-right">Input &amp; Action Gateway</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y text-gray-700">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-3">
+                                        <p class="font-semibold text-gray-900">Juan Dela Cruz</p>
+                                        <p class="text-[10px] text-indigo-600 font-mono">TRN-2026-0001</p>
+                                    </td>
+                                    <td class="p-3 text-gray-500">SMAW NC II</td>
+                                    <td class="p-3 font-semibold text-gray-800">Uniform Set, Institutional ID, Certificate</td>
+                                    <td class="p-3 text-center" id="status-cell-1">
+                                        <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[10px]">PENDING</span>
+                                    </td>
+                                    <td class="p-3 text-right">
+                                        <button onclick="openReleaseModal('Juan Dela Cruz', 'TRN-2026-0001', 1)" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded font-semibold transition shadow-sm inline-flex items-center gap-1.5 ml-auto">
+                                            <i class="fa-solid fa-box-open"></i> Input Release
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-3">
+                                        <p class="font-semibold text-gray-900">Ana Reyes</p>
+                                        <p class="text-[10px] text-indigo-600 font-mono">TRN-2026-0004</p>
+                                    </td>
+                                    <td class="p-3 text-gray-500">Electrical Installation NC II</td>
+                                    <td class="p-3 font-semibold text-gray-800">Uniform Set, Institutional ID, Certificate</td>
+                                    <td class="p-3 text-center" id="status-cell-2">
+                                        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-[10px]">RELEASED</span>
+                                    </td>
+                                    <td class="p-3 text-right">
+                                        <button onclick="openReleaseModal('Ana Reyes', 'TRN-2026-0004', 2)" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded font-semibold transition shadow-sm inline-flex items-center gap-1.5 ml-auto">
+                                            <i class="fa-solid fa-pen-to-square"></i> Edit Release
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Input Release Modal -->
+    <div id="releaseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-lg space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+                    <i class="fa-solid fa-truck-ramp-box text-indigo-600"></i> Input Distribution Release
+                </h3>
+                <button onclick="closeReleaseModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="space-y-3 text-xs text-gray-700">
+                <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 space-y-1">
+                    <p><strong class="text-gray-900">Trainee Name:</strong> <span id="modalTraineeName">Juan Dela Cruz</span></p>
+                    <p><strong class="text-gray-900">Trainee ID:</strong> <span id="modalTraineeId">TRN-2026-0001</span></p>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">Set Release Status *</label>
+                    <select id="modalStatusSelect" class="w-full border border-gray-300 rounded-lg p-2.5 bg-white font-medium text-xs">
+                        <option value="PENDING">PENDING</option>
+                        <option value="RELEASED">RELEASED</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">Release Remarks / Handout Notes</label>
+                    <textarea id="modalReleaseRemarks" rows="2" placeholder="Enter notes (e.g., Uniform size Medium, ID checked)..." class="w-full border border-gray-300 rounded-lg p-2.5 bg-white text-xs"></textarea>
+                </div>
+
+                <div class="pt-3 border-t flex justify-end gap-2">
+                    <button type="button" onclick="closeReleaseModal()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg transition">Cancel</button>
+                    <button type="button" onclick="saveReleaseStatus()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow transition">Save Release Entry</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let activeRowId = null;
+
+        function openReleaseModal(name, trnId, rowId) {
+            activeRowId = rowId;
+            document.getElementById('modalTraineeName').innerText = name;
+            document.getElementById('modalTraineeId').innerText = trnId;
+            document.getElementById('modalReleaseRemarks').value = "";
+            document.getElementById('releaseModal').classList.remove('hidden');
+            document.getElementById('releaseModal').classList.add('flex');
+        }
+
+        function closeReleaseModal() {
+            document.getElementById('releaseModal').classList.remove('flex');
+            document.getElementById('releaseModal').classList.add('hidden');
+        }
+
+        function saveReleaseStatus() {
+            const status = document.getElementById('modalStatusSelect').value;
+            const remarks = document.getElementById('modalReleaseRemarks').value;
+            
+            const cell = document.getElementById('status-cell-' + activeRowId);
+            if (status === 'RELEASED') {
+                cell.innerHTML = '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-[10px]">RELEASED</span>';
+            } else {
+                cell.innerHTML = '<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[10px]">PENDING</span>';
+            }
+
+            alert("Distribution log updated successfully! Status set to " + status + ".");
+            closeReleaseModal();
+        }
+    </script>
+</body>
+</html>
