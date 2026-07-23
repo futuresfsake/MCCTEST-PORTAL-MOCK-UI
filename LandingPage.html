@@ -55,7 +55,7 @@
             <form class="space-y-4 text-xs" onsubmit="handleLogin(event)">
                 <div>
                     <label class="block font-semibold text-slate-300 mb-1.5">Select System Role</label>
-                    <select class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500">
+                    <select id="roleSelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500">
                         <option value="registrar">Registrar Office Portal</option>
                         <option value="trainer">Trainer / Instructor Portal</option>
                         <option value="admin">Center Administrator Portal</option>
@@ -65,7 +65,7 @@
 
                 <div>
                     <label class="block font-semibold text-slate-300 mb-1.5">Institutional Email / ID Number</label>
-                    <input type="text" placeholder="e.g., registrar@mcctest.edu or TRN-2026-0001" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white placeholder-slate-600 focus:ring-2 focus:ring-indigo-500" required>
+                    <input id="loginEmail" type="text" placeholder="e.g., registrar@mcctest.edu or TRN-2026-0001" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white placeholder-slate-600 focus:ring-2 focus:ring-indigo-500" required>
                 </div>
 
                 <div>
@@ -73,7 +73,16 @@
                         <label class="block font-semibold text-slate-300">Password</label>
                         <a href="#" class="text-[11px] text-indigo-400 hover:underline">Forgot password?</a>
                     </div>
-                    <input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white placeholder-slate-600 focus:ring-2 focus:ring-indigo-500" required>
+                    <input id="loginPassword" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white placeholder-slate-600 focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+
+                <div class="text-[11px] text-slate-500 bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+                    Demo trainer credentials:
+                    <div class="mt-2 space-y-1">
+                        <div><strong>Email:</strong> trainer@mcctest.edu</div>
+                        <div><strong>Password:</strong> Trainer1234</div>
+                    </div>
+                    <div class="mt-2 text-emerald-400">Trainer login redirects to <code>MOCKUI/Trainer/dashboard.html</code>.</div>
                 </div>
 
                 <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition shadow-lg mt-2">
@@ -138,8 +147,22 @@
 
         function handleLogin(event) {
             event.preventDefault();
-            alert("Authentication successful! Redirecting to role-specific dashboard portal...");
-            window.location.href = "roles/registrar/dashboard.html";
+
+            const role = document.getElementById('roleSelect').value;
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            const demoCredentials = {
+                trainer: { email: 'trainer@mcctest.edu', password: 'Trainer1234', redirect: 'MOCKUI/Trainer/dashboard.html' }
+            };
+
+            const selected = demoCredentials[role];
+            if (selected && email === selected.email && password === selected.password) {
+                alert('Authentication successful! Redirecting to your Trainer dashboard...');
+                window.location.href = selected.redirect;
+            } else {
+                alert('Invalid credentials. Use trainer@mcctest.edu / Trainer1234 for Trainer login.');
+            }
         }
 
         function sendQuickPrompt(text) {

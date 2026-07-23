@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Management - Trainer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 font-sans antialiased m-0 p-0 h-screen w-screen overflow-hidden flex">
+    
+    <!-- Sidebar -->
+    <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0 border-r border-slate-800">
+        <div class="p-5 border-b border-slate-800 bg-slate-950">
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+            <p class="text-xs text-slate-400 mt-1">Trainer / Instructor Portal</p>
+        </div>
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-bullhorn w-4"></i> Dashboard & Announcements</a>
+            <a href="class-management.html" class="flex items-center gap-3 px-3 py-2.5 bg-slate-800 text-white rounded-lg transition"><i class="fa-solid fa-users-rectangle w-4"></i> Class Management</a>
+            <a href="file-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-folder-open w-4"></i> File Management</a>
+            <a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-clipboard-user w-4"></i> Attendance Tracking</a>
+            <a href="grading.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Competency Grading</a>
+            <a href="charts.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-line w-4"></i> Progress & Achievement</a>
+        </nav>
+        <div class="p-4 border-t border-slate-800 bg-slate-950 relative">
+            <div id="profileMenu" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1 text-xs z-50">
+                <a href="profile.html" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-user-gear text-indigo-400"></i> Profile Settings</a>
+                <a href="profile.html#settings" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-sliders text-indigo-400"></i> Account Preferences</a>
+                <hr class="border-slate-800 my-1">
+                <a href="../LandingPage.html" class="flex items-center gap-2 px-3 py-2 hover:bg-red-950/30 text-red-400 rounded-lg transition"><i class="fa-solid fa-power-off"></i> Logout</a>
+            </div>
+            <div class="flex items-center justify-between">
+                <button onclick="toggleProfileMenu()" class="flex items-center gap-3 text-left hover:opacity-80 transition focus:outline-none">
+                    <div id="sidebarAvatar" class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs bg-cover bg-center">J</div>
+                    <div class="overflow-hidden">
+                        <p id="sidebarName" class="text-xs font-semibold text-white truncate">John Doe</p>
+                        <p id="sidebarEmail" class="text-[10px] text-slate-400 truncate">trainer@mcctest.edu</p>
+                    </div>
+                </button>
+                <a href="../LandingPage.html" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-power-off"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto bg-slate-950 text-slate-300">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <div>
+                <h2 class="text-2xl font-bold text-white">Assigned Qualifications Workspace</h2>
+                <p class="text-xs text-slate-500 mt-1">Select Target Training Batch Allocation to Configure Commencement</p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Active Training Batches</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Batch Card 101 -->
+                    <div id="card-101" onclick="selectBatch(101, 12)" class="bg-slate-900 border-2 border-slate-800 rounded-xl p-5 shadow-lg flex flex-col justify-between cursor-pointer hover:border-slate-600 transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">BATCH ID 101</h4>
+                                <p class="text-xs text-slate-500">Computer Systems Servicing</p>
+                            </div>
+                            <span class="px-2 py-1 bg-red-900/30 text-red-400 border border-red-900/50 text-[10px] rounded font-semibold">Failed Quorum</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Enrolled Trainees: <strong class="text-white">12</strong>/25 (Min: 15)</p>
+                    </div>
+
+                    <!-- Batch Card 102 -->
+                    <div id="card-102" onclick="selectBatch(102, 25)" class="bg-slate-900 border-2 border-slate-800 rounded-xl p-5 shadow-lg flex flex-col justify-between cursor-pointer hover:border-slate-600 transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">BATCH ID 102</h4>
+                                <p class="text-xs text-slate-500">Web Development NC3</p>
+                            </div>
+                            <span class="px-2 py-1 bg-emerald-900/30 text-emerald-400 border border-emerald-900/50 text-[10px] rounded font-semibold">Passed Minimum</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Enrolled Trainees: <strong class="text-white">25</strong>/25 (Min: 15)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Block -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg space-y-4">
+                <h3 id="selectedBatchTitle" class="text-lg font-bold text-white border-b border-slate-800 pb-2">Select a Batch Above</h3>
+                
+                <!-- Dynamic Signal Alert -->
+                <div id="quorumAlert" class="p-4 rounded-lg border hidden transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                        <i id="quorumIcon" class="text-lg"></i>
+                        <div>
+                            <h4 id="quorumHeading" class="text-xs font-bold uppercase tracking-wider"></h4>
+                            <p id="quorumMessage" class="text-xs mt-0.5 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1.5">Configure Calendar Commencement Date</label>
+                    <input id="commenceDate" type="date" disabled class="w-full md:w-1/2 bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none disabled:opacity-50 disabled:cursor-not-allowed">
+                </div>
+
+                <button id="lockBtn" onclick="confirmLockSchedule()" disabled class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition shadow disabled:opacity-50 disabled:cursor-not-allowed">
+                    Confirm and Lock Batch Schedule
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleProfileMenu() {
+            document.getElementById('profileMenu').classList.toggle('hidden');
+        }
+
+        let selectedBatchId = null;
+
+        function selectBatch(id, count) {
+            selectedBatchId = id;
+            
+            // Highlight selected card
+            [101, 102].forEach(bId => {
+                const card = document.getElementById(`card-${bId}`);
+                if (bId === id) {
+                    card.classList.add('border-indigo-500', 'bg-indigo-950/20');
+                    card.classList.remove('border-slate-800');
+                } else {
+                    card.classList.remove('border-indigo-500', 'bg-indigo-950/20');
+                    card.classList.add('border-slate-800');
+                }
+            });
+
+            document.getElementById('selectedBatchTitle').textContent = `Configuration for Batch ID ${id}`;
+
+            const alertBox = document.getElementById('quorumAlert');
+            const icon = document.getElementById('quorumIcon');
+            const heading = document.getElementById('quorumHeading');
+            const msg = document.getElementById('quorumMessage');
+            const dateInput = document.getElementById('commenceDate');
+            const lockBtn = document.getElementById('lockBtn');
+
+            alertBox.classList.remove('hidden', 'bg-red-950/40', 'border-red-800/50', 'text-red-300', 'bg-emerald-950/40', 'border-emerald-800/50', 'text-emerald-300');
+
+            if (count < 15) {
+                // Failed Quorum
+                alertBox.classList.add('bg-red-950/40', 'border-red-800/50', 'text-red-300');
+                icon.className = 'fa-solid fa-triangle-exclamation text-red-400';
+                heading.textContent = 'Minimum Quorum Not Met';
+                msg.textContent = `Batch ${id} currently has only ${count} enrolled trainees. Minimum required is 15. You cannot lock or set a start date for this batch.`;
+                
+                dateInput.disabled = true;
+                dateInput.value = '';
+                lockBtn.disabled = true;
+            } else {
+                // Quorum Met
+                alertBox.classList.add('bg-emerald-950/40', 'border-emerald-800/50', 'text-emerald-300');
+                icon.className = 'fa-solid fa-circle-check text-emerald-400';
+                heading.textContent = 'Quorum Requirement Satisfied';
+                msg.textContent = `Batch ${id} has ${count} trainees enrolled. Minimum requirement met. You may now specify the commencement date and confirm the schedule lock.`;
+                
+                dateInput.disabled = false;
+                lockBtn.disabled = false;
+            }
+        }
+
+        function confirmLockSchedule() {
+            const dateVal = document.getElementById('commenceDate').value;
+            if (!dateVal) {
+                alert('Please select a valid commencement date first.');
+                return;
+            }
+            alert(`Schedule locked successfully for Batch ${selectedBatchId} with start date: ${dateVal}`);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const profile = JSON.parse(localStorage.getItem('trainerProfile')) || {};
+            if(profile.name) document.getElementById('sidebarName').textContent = profile.name;
+            if(profile.email) document.getElementById('sidebarEmail').textContent = profile.email;
+            if(profile.avatar) {
+                const el = document.getElementById('sidebarAvatar');
+                el.style.backgroundImage = `url(${profile.avatar})`;
+                el.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
