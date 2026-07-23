@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCCTEST SkillTrack - Dropout Process Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans antialiased m-0 p-0">
+
+    <div class="flex h-screen w-screen overflow-hidden">
+        <!-- Direct Embedded Sidebar -->
+        <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0">
+            <div class="p-5 border-b border-slate-800 bg-slate-950">
+                <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+                <p class="text-xs text-slate-400 mt-1">Registrar Office Portal</p>
+            </div>
+            
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+                <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+                <a href="enrollment-process.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-id-card w-4"></i> Enrollment</a>
+                <a href="payment-or-log.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-receipt w-4"></i> Payment or Log</a>
+                <a href="uniform-id-distribution.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-shirt w-4"></i> Uniform ID Distribution</a>
+                <a href="uniform-stock-inventory.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-boxes-stacked w-4"></i> Uniform Stock Inventory</a>
+                <a href="clearance-approval.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-circle-check w-4"></i> Clearance Approval</a>
+                <a href="dropout-process.html" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow"><i class="fa-solid fa-user-slash w-4"></i> Dropout Process</a>
+                <a href="student-information-bar.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-address-book w-4"></i> Student Information Bar</a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs">R</div>
+                    <div class="overflow-hidden"><p class="text-xs font-semibold text-white truncate">Registrar Officer</p><p class="text-[10px] text-slate-400 truncate">registrar@mcctest.edu</p></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+                <h2 class="text-base font-bold text-gray-800">Dropout Management &mdash; Processing &amp; Verification Queue</h2>
+                <span class="px-3 py-1 bg-rose-100 text-rose-800 text-xs font-medium rounded-full">
+                    <span class="w-2 h-2 mr-1.5 bg-rose-600 rounded-full inline-block"></span> Active Dropout Queue
+                </span>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-6 bg-gray-50">
+                <!-- Dropout Queue Table Card -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm space-y-4 max-w-6xl mx-auto">
+                    <div class="border-b pb-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900">Trainee Dropout / Withdrawal Requests</h3>
+                            <p class="text-[11px] text-gray-500">Review dropout origin, clearance status, settled payments statement, and ID return checklist before triggering action buttons.</p>
+                        </div>
+                        <div class="flex items-center gap-2 w-full md:w-auto">
+                            <div class="relative flex-1 md:w-64">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 text-xs">
+                                    <i class="fa-solid fa-search"></i>
+                                </span>
+                                <input type="text" placeholder="Search trainee or ID..." class="w-full border border-gray-300 rounded-lg pl-8 pr-3 py-1.5 text-xs bg-white">
+                            </div>
+                            <select class="border border-gray-300 rounded-lg px-3 py-1.5 text-xs bg-white text-gray-700 font-medium">
+                                <option value="all">All Triggers</option>
+                                <option value="trainer">Trainer Triggered</option>
+                                <option value="trainee">Trainee Request</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="bg-gray-100 text-gray-600 uppercase font-semibold border-b">
+                                <tr>
+                                    <th class="p-3">Trainee &amp; Trigger Origin</th>
+                                    <th class="p-3 text-center">Clearance Status</th>
+                                    <th class="p-3">Financial Settlement Statement</th>
+                                    <th class="p-3 text-center">ID Returned</th>
+                                    <th class="p-3 text-right">Action Buttons</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y text-gray-700">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-3">
+                                        <p class="font-semibold text-gray-900">Juan Dela Cruz <span class="text-[10px] text-indigo-600 font-mono">(TRN-2026-0001)</span></p>
+                                        <span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[9px] inline-block mt-1">TRAINER TRIGGERED</span>
+                                    </td>
+                                    <td class="p-3 text-center">
+                                        <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[10px]">PENDING</span>
+                                    </td>
+                                    <td class="p-3 text-gray-600 font-medium">
+                                        <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> All institutional fees and payments fully settled.
+                                    </td>
+                                    <td class="p-3 text-center">
+                                        <label class="inline-flex items-center gap-1 cursor-pointer">
+                                            <input type="checkbox" id="id-return-1" class="w-4 h-4 text-indigo-600 rounded border-gray-300">
+                                            <span class="text-[10px] font-semibold text-gray-700">Returned</span>
+                                        </label>
+                                    </td>
+                                    <td class="p-3 text-right">
+                                        <div class="flex justify-end gap-1.5">
+                                            <button onclick="openDropoutModal('Juan Dela Cruz', 1)" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded font-semibold transition shadow-sm flex items-center gap-1">
+                                                <i class="fa-solid fa-check"></i> Confirm
+                                            </button>
+                                            <button onclick="openCancelModal('Juan Dela Cruz', 1)" class="px-3 py-1.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded font-semibold transition shadow-sm flex items-center gap-1">
+                                                <i class="fa-solid fa-xmark"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-3">
+                                        <p class="font-semibold text-gray-900">Maria Santos <span class="text-[10px] text-indigo-600 font-mono">(TRN-2026-0002)</span></p>
+                                        <span class="px-2 py-0.5 bg-purple-100 text-purple-800 rounded font-bold text-[9px] inline-block mt-1">TRAINEE REQUEST</span>
+                                    </td>
+                                    <td class="p-3 text-center">
+                                        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-[10px]">CLEARED</span>
+                                    </td>
+                                    <td class="p-3 text-gray-600 font-medium">
+                                        <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> All institutional fees and payments fully settled.
+                                    </td>
+                                    <td class="p-3 text-center">
+                                        <label class="inline-flex items-center gap-1 cursor-pointer">
+                                            <input type="checkbox" id="id-return-2" class="w-4 h-4 text-indigo-600 rounded border-gray-300" checked>
+                                            <span class="text-[10px] font-semibold text-gray-700">Returned</span>
+                                        </label>
+                                    </td>
+                                    <td class="p-3 text-right">
+                                        <div class="flex justify-end gap-1.5">
+                                            <button onclick="openDropoutModal('Maria Santos', 2)" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded font-semibold transition shadow-sm flex items-center gap-1">
+                                                <i class="fa-solid fa-check"></i> Confirm
+                                            </button>
+                                            <button onclick="openCancelModal('Maria Santos', 2)" class="px-3 py-1.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded font-semibold transition shadow-sm flex items-center gap-1">
+                                                <i class="fa-solid fa-xmark"></i> Cancel
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Remarks & Confirmation -->
+    <div id="dropoutModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-lg space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 id="modalTitle" class="text-sm font-bold text-gray-900">Dropout Action Confirmation</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <p id="modalStudentText" class="font-medium text-gray-700"></p>
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">Officer Remarks *</label>
+                    <textarea id="modalRemarks" rows="3" placeholder="Enter mandatory remarks for audit trail..." class="w-full border border-gray-300 rounded-lg p-2.5 bg-white" required></textarea>
+                </div>
+                <div class="pt-3 border-t flex justify-end gap-2">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg transition">Abort</button>
+                    <button type="button" onclick="executeDropoutAction()" id="modalSubmitBtn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow transition">Submit Action</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentActionData = {};
+
+        function openDropoutModal(studentName, id) {
+            currentActionData = { name: studentName, action: 'Confirmed', id: id };
+            document.getElementById('modalTitle').innerText = "Confirm Dropout Request";
+            document.getElementById('modalStudentText').innerText = "You are confirming the dropout process for " + studentName + ". Please provide officer remarks.";
+            document.getElementById('modalRemarks').value = "";
+            document.getElementById('dropoutModal').classList.remove('hidden');
+            document.getElementById('dropoutModal').classList.add('flex');
+        }
+
+        function openCancelModal(studentName, id) {
+            currentActionData = { name: studentName, action: 'Cancelled', id: id };
+            document.getElementById('modalTitle').innerText = "Cancel Dropout Request";
+            document.getElementById('modalStudentText').innerText = "You are cancelling the dropout request for " + studentName + ". Please provide officer remarks.";
+            document.getElementById('modalRemarks').value = "";
+            document.getElementById('dropoutModal').classList.remove('hidden');
+            document.getElementById('dropoutModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('dropoutModal').classList.remove('flex');
+            document.getElementById('dropoutModal').classList.add('hidden');
+        }
+
+        function executeDropoutAction() {
+            const remarks = document.getElementById('modalRemarks').value;
+            if (!remarks.trim()) {
+                alert("Please provide officer remarks before proceeding.");
+                return;
+            }
+            const idReturned = document.getElementById('id-return-' + currentActionData.id).checked;
+            alert("Dropout request for " + currentActionData.name + " has been " + currentActionData.action.toLowerCase() + "!\nID Returned: " + idReturned + "\nRemarks: \"" + remarks + "\"");
+            location.reload();
+        }
+    </script>
+</body>
+</html>
