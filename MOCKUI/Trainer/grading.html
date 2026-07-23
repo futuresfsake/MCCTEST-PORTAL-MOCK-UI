@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competency Grading - Trainer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 font-sans antialiased m-0 p-0 h-screen w-screen overflow-hidden flex">
+    
+    <!-- Sidebar -->
+    <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0 border-r border-slate-800">
+        <div class="p-5 border-b border-slate-800 bg-slate-950">
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+            <p class="text-xs text-slate-400 mt-1">Trainer / Instructor Portal</p>
+        </div>
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-bullhorn w-4"></i> Dashboard & Announcements</a>
+            <a href="class-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-users-rectangle w-4"></i> Class Management</a>
+            <a href="file-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-folder-open w-4"></i> File Management</a>
+            <a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-clipboard-user w-4"></i> Attendance Tracking</a>
+            <a href="grading.html" class="flex items-center gap-3 px-3 py-2.5 bg-slate-800 text-white rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Competency Grading</a>
+            <a href="charts.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-line w-4"></i> Progress & Achievement</a>
+        </nav>
+        <div class="p-4 border-t border-slate-800 bg-slate-950 relative">
+            <div id="profileMenu" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1 text-xs z-50">
+                <a href="profile.html" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-user-gear text-indigo-400"></i> Profile Settings</a>
+                <a href="profile.html#settings" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-sliders text-indigo-400"></i> Account Preferences</a>
+                <hr class="border-slate-800 my-1">
+                <a href="../LandingPage.html" class="flex items-center gap-2 px-3 py-2 hover:bg-red-950/30 text-red-400 rounded-lg transition"><i class="fa-solid fa-power-off"></i> Logout</a>
+            </div>
+            <div class="flex items-center justify-between">
+                <button onclick="toggleProfileMenu()" class="flex items-center gap-3 text-left hover:opacity-80 transition focus:outline-none">
+                    <div id="sidebarAvatar" class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs bg-cover bg-center">J</div>
+                    <div class="overflow-hidden">
+                        <p id="sidebarName" class="text-xs font-semibold text-white truncate">John Doe</p>
+                        <p id="sidebarEmail" class="text-[10px] text-slate-400 truncate">trainer@mcctest.edu</p>
+                    </div>
+                </button>
+                <a href="../LandingPage.html" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-power-off"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto bg-slate-950 text-slate-300">
+        <div class="max-w-6xl mx-auto space-y-6">
+            <h2 class="text-2xl font-bold text-white mb-4">Competency Grading Console</h2>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-semibold text-slate-400 mb-1 uppercase">Target Training Batch</label>
+                        <select id="gradeBatchSelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="101">Batch 101 (CSS NC2)</option>
+                            <option value="102">Batch 102 (Web Dev NC3)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold text-slate-400 mb-1 uppercase">Competency Unit Category Filter</label>
+                        <select id="unitCategorySelect" onchange="renderGradingGrid()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="Basic">Basic Competencies</option>
+                            <option value="Common" selected>Common Competencies</option>
+                            <option value="Core">Core Competencies</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-lg border border-slate-800">
+                    <table class="w-full text-left text-xs text-slate-300 border-collapse">
+                        <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                            <tr id="gradingHeaderRow">
+                                <!-- Dynamic Headers -->
+                            </tr>
+                        </thead>
+                        <tbody id="gradingBody" class="divide-y divide-slate-800 bg-slate-900">
+                            <!-- Dynamic Trainee Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-between items-center pt-2">
+                    <span id="saveStatus" class="text-xs font-semibold text-emerald-400"></span>
+                    <button onclick="saveGrading()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition shadow flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Grading Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleProfileMenu() {
+            document.getElementById('profileMenu').classList.toggle('hidden');
+        }
+
+        const traineesList = ['Mason, Justin', 'Smith, Emily', 'Johnson, Mark', 'Williams, Sarah'];
+
+        function renderGradingGrid() {
+            const category = document.getElementById('unitCategorySelect').value;
+            const competencies = JSON.parse(localStorage.getItem('competencyData')) || {
+                'Basic': [{ title: 'Unit 1' }],
+                'Common': [{ title: 'Unit 1' }, { title: 'Unit 2' }, { title: 'Unit 3' }],
+                'Core': [{ title: 'Unit 1' }, { title: 'Unit 2' }]
+            };
+
+            const units = competencies[category] || [];
+
+            // Render Headers
+            const headerRow = document.getElementById('gradingHeaderRow');
+            headerRow.innerHTML = `
+                <th class="p-3 font-bold border-r border-slate-800 bg-slate-950 sticky left-0 z-10 w-64">Trainee Name</th>
+                ${units.length > 0 ? units.map((u, i) => `
+                    <th class="p-2 font-semibold text-center border-r border-slate-800 min-w-[140px]" title="${u.title}">
+                        Unit ${i + 1}
+                        <div class="text-[9px] font-normal text-slate-500 truncate max-w-[130px] mx-auto">${u.title}</div>
+                    </th>
+                `).join('') : '<th class="p-3 text-center text-slate-500">No units configured in Progress Chart for this category</th>'}
+            `;
+
+            // Render Body
+            const tbody = document.getElementById('gradingBody');
+            tbody.innerHTML = traineesList.map(name => `
+                <tr class="hover:bg-slate-800/50">
+                    <td class="p-3 text-white border-r border-slate-800 bg-slate-900 sticky left-0 z-10 font-medium">${name}</td>
+                    ${units.map(() => `
+                        <td class="p-1.5 border-r border-slate-800 text-center">
+                            <select class="bg-slate-950 border border-slate-700 rounded p-1 text-xs text-white w-full text-center focus:ring-1 focus:ring-indigo-500">
+                                <option value="C">C</option>
+                                <option value="NYC">NYC</option>
+                            </select>
+                        </td>
+                    `).join('')}
+                </tr>
+            `).join('');
+        }
+
+        function saveGrading() {
+            const status = document.getElementById('saveStatus');
+            status.textContent = 'Competency grades successfully saved!';
+            setTimeout(() => { status.textContent = ''; }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGradingGrid();
+            const profile = JSON.parse(localStorage.getItem('trainerProfile')) || {};
+            if(profile.name) document.getElementById('sidebarName').textContent = profile.name;
+            if(profile.email) document.getElementById('sidebarEmail').textContent = profile.email;
+            if(profile.avatar) {
+                const el = document.getElementById('sidebarAvatar');
+                el.style.backgroundImage = `url(${profile.avatar})`;
+                el.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

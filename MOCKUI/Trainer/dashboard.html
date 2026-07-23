@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Trainer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 font-sans antialiased m-0 p-0 h-screen w-screen overflow-hidden flex">
+    
+    <!-- Sidebar -->
+    <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0 border-r border-slate-800">
+        <div class="p-5 border-b border-slate-800 bg-slate-950">
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+            <p class="text-xs text-slate-400 mt-1">Trainer / Instructor Portal</p>
+        </div>
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 bg-slate-800 text-white rounded-lg transition"><i class="fa-solid fa-bullhorn w-4"></i> Dashboard & Announcements</a>
+            <a href="class-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-users-rectangle w-4"></i> Class Management</a>
+            <a href="file-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-folder-open w-4"></i> File Management</a>
+            <a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-clipboard-user w-4"></i> Attendance Tracking</a>
+            <a href="grading.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Competency Grading</a>
+            <a href="charts.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-line w-4"></i> Progress & Achievement</a>
+        </nav>
+        <!-- Profile Menu Dropup Container -->
+        <div class="p-4 border-t border-slate-800 bg-slate-950 relative">
+            <div id="profileMenu" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1 text-xs z-50">
+                <a href="profile.html" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-user-gear text-indigo-400"></i> Profile Settings</a>
+                <a href="profile.html#settings" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-sliders text-indigo-400"></i> Account Preferences</a>
+                <hr class="border-slate-800 my-1">
+                <a href="../LandingPage.html" class="flex items-center gap-2 px-3 py-2 hover:bg-red-950/30 text-red-400 rounded-lg transition"><i class="fa-solid fa-power-off"></i> Logout</a>
+            </div>
+            <div class="flex items-center justify-between">
+                <button onclick="toggleProfileMenu()" class="flex items-center gap-3 text-left hover:opacity-80 transition focus:outline-none">
+                    <div id="sidebarAvatar" class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs bg-cover bg-center">J</div>
+                    <div class="overflow-hidden">
+                        <p id="sidebarName" class="text-xs font-semibold text-white truncate">John Doe</p>
+                        <p id="sidebarEmail" class="text-[10px] text-slate-400 truncate">trainer@mcctest.edu</p>
+                    </div>
+                </button>
+                <a href="../LandingPage.html" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-power-off"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto bg-slate-950 text-slate-300 relative">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <!-- Header Info -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-white mb-2">Program Code - Program Name NC2/CB | Batch #</h2>
+                <p class="text-xs text-indigo-400 font-semibold mb-4">Training Schedule • Trainer Name</p>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Welcome to the Trainer Portal. Select a batch below to manage and publish batch-specific announcements.
+                </p>
+            </div>
+
+            <!-- Batch Selection & Announcements Container -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 p-4 border border-slate-800 rounded-xl">
+                    <div class="flex items-center gap-3 flex-1">
+                        <label class="text-xs font-bold text-slate-300 uppercase whitespace-nowrap">Target Batch:</label>
+                        <select id="batchSelect" onchange="renderAnnouncements()" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white text-xs focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-64">
+                            <option value="101">Batch 101 (Computer Systems Servicing)</option>
+                            <option value="102">Batch 102 (Web Development NC3)</option>
+                            <option value="103">Batch 103 (Visual Graphics Design)</option>
+                        </select>
+                    </div>
+                    <button onclick="document.getElementById('announceModal').classList.remove('hidden')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition shadow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Create Announcement
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <h3 class="text-lg font-bold text-white">Announcements Feed</h3>
+                    <p class="text-xs text-slate-500" id="announcementCount">Showing 0 announcements</p>
+                </div>
+
+                <div id="announcementsList" class="space-y-4">
+                    <!-- Dynamic rendering here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Announcement Modal -->
+        <div id="announceModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+                <h3 class="text-lg font-bold text-white">Create Batch Announcement</h3>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Title</label>
+                        <input id="announceTitle" type="text" placeholder="e.g., Assessment Schedule Update" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Content</label>
+                        <textarea id="announceContent" rows="5" placeholder="Write your announcement details here..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+                </div>
+                <div class="flex gap-2 justify-end pt-2">
+                    <button onclick="document.getElementById('announceModal').classList.add('hidden')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-lg transition">Cancel</button>
+                    <button onclick="saveAnnouncement()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition">Publish Announcement</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleProfileMenu() {
+            document.getElementById('profileMenu').classList.toggle('hidden');
+        }
+
+        let announcementsData = JSON.parse(localStorage.getItem('announcementsData')) || {
+            '101': [
+                { id: 1, title: 'Orientation Schedule', content: 'Batch 101 orientation starts on Monday at 8:00 AM.', date: '2 hours ago' }
+            ],
+            '102': [
+                { id: 2, title: 'Project Submission Guidelines', content: 'Please submit your HTML/CSS prototypes before Friday midnight.', date: 'Yesterday' }
+            ],
+            '103': []
+        };
+
+        function renderAnnouncements() {
+            const batchId = document.getElementById('batchSelect').value;
+            const container = document.getElementById('announcementsList');
+            const items = announcementsData[batchId] || [];
+            
+            document.getElementById('announcementCount').textContent = `Showing ${items.length} announcement(s)`;
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-500 text-xs">
+                        No announcements published for Batch ${batchId} yet.
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-indigo-950 text-indigo-400 border border-indigo-800/50 flex items-center justify-center font-bold"><i class="fa-solid fa-bullhorn"></i></div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">${item.title}</h4>
+                                <p class="text-[10px] text-slate-500">Batch ${batchId} • ${item.date}</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteAnnouncement(${item.id})" class="px-3 py-1.5 bg-red-950/30 hover:bg-red-900/50 text-red-400 border border-red-900/50 text-xs font-semibold rounded transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i> Delete
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${item.content}</p>
+                </div>
+            `).join('');
+        }
+
+        function saveAnnouncement() {
+            const batchId = document.getElementById('batchSelect').value;
+            const title = document.getElementById('announceTitle').value.trim();
+            const content = document.getElementById('announceContent').value.trim();
+
+            if (!title || !content) {
+                alert('Please fill in both the title and content fields.');
+                return;
+            }
+
+            if (!announcementsData[batchId]) announcementsData[batchId] = [];
+
+            announcementsData[batchId].unshift({
+                id: Date.now(),
+                title: title,
+                content: content,
+                date: 'Just now'
+            });
+
+            localStorage.setItem('announcementsData', JSON.stringify(announcementsData));
+            
+            document.getElementById('announceTitle').value = '';
+            document.getElementById('announceContent').value = '';
+            document.getElementById('announceModal').classList.add('hidden');
+            renderAnnouncements();
+        }
+
+        function deleteAnnouncement(id) {
+            const batchId = document.getElementById('batchSelect').value;
+            if (confirm('Are you sure you want to delete this announcement?')) {
+                announcementsData[batchId] = announcementsData[batchId].filter(item => item.id !== id);
+                localStorage.setItem('announcementsData', JSON.stringify(announcementsData));
+                renderAnnouncements();
+            }
+        }
+
+        // Sync Profile state
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAnnouncements();
+            const profile = JSON.parse(localStorage.getItem('trainerProfile')) || {};
+            if(profile.name) document.getElementById('sidebarName').textContent = profile.name;
+            if(profile.email) document.getElementById('sidebarEmail').textContent = profile.email;
+            if(profile.avatar) {
+                const el = document.getElementById('sidebarAvatar');
+                el.style.backgroundImage = `url(${profile.avatar})`;
+                el.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

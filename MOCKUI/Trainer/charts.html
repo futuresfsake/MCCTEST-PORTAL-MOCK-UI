@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress & Achievement - Trainer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 font-sans antialiased m-0 p-0 h-screen w-screen overflow-hidden flex">
+    
+    <!-- Sidebar -->
+    <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0 border-r border-slate-800">
+        <div class="p-5 border-b border-slate-800 bg-slate-950">
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+            <p class="text-xs text-slate-400 mt-1">Trainer / Instructor Portal</p>
+        </div>
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-bullhorn w-4"></i> Dashboard & Announcements</a>
+            <a href="class-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-users-rectangle w-4"></i> Class Management</a>
+            <a href="file-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-folder-open w-4"></i> File Management</a>
+            <a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-clipboard-user w-4"></i> Attendance Tracking</a>
+            <a href="grading.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Competency Grading</a>
+            <a href="charts.html" class="flex items-center gap-3 px-3 py-2.5 bg-slate-800 text-white rounded-lg transition"><i class="fa-solid fa-chart-line w-4"></i> Progress & Achievement</a>
+        </nav>
+        <div class="p-4 border-t border-slate-800 bg-slate-950 relative">
+            <div id="profileMenu" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1 text-xs z-50">
+                <a href="profile.html" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-user-gear text-indigo-400"></i> Profile Settings</a>
+                <a href="profile.html#settings" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-sliders text-indigo-400"></i> Account Preferences</a>
+                <hr class="border-slate-800 my-1">
+                <a href="../LandingPage.html" class="flex items-center gap-2 px-3 py-2 hover:bg-red-950/30 text-red-400 rounded-lg transition"><i class="fa-solid fa-power-off"></i> Logout</a>
+            </div>
+            <div class="flex items-center justify-between">
+                <button onclick="toggleProfileMenu()" class="flex items-center gap-3 text-left hover:opacity-80 transition focus:outline-none">
+                    <div id="sidebarAvatar" class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs bg-cover bg-center">J</div>
+                    <div class="overflow-hidden">
+                        <p id="sidebarName" class="text-xs font-semibold text-white truncate">John Doe</p>
+                        <p id="sidebarEmail" class="text-[10px] text-slate-400 truncate">trainer@mcctest.edu</p>
+                    </div>
+                </button>
+                <a href="../LandingPage.html" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-power-off"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto bg-slate-950 text-slate-300 relative">
+        <div class="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-xl p-8 shadow-lg space-y-6">
+            
+            <div class="flex justify-between items-start">
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-1">Progress & Achievement Chart Manager</h2>
+                    <p class="text-xs text-indigo-400 font-semibold">Program Code - CSS NC2 | Batch 101</p>
+                </div>
+            </div>
+
+            <!-- Categories Display -->
+            <div id="categoriesContainer" class="space-y-6">
+                <!-- Dynamic Units -->
+            </div>
+
+            <!-- Remarks -->
+            <div class="border border-slate-800 rounded-lg overflow-hidden">
+                <div class="bg-slate-950 px-4 py-3 border-b border-slate-800">
+                    <h3 class="text-sm font-bold text-white">Remarks & Observations</h3>
+                </div>
+                <div class="bg-slate-900 p-4">
+                    <textarea placeholder="Enter general batch assessment notes..." class="w-full bg-slate-950 border border-slate-800 rounded p-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-indigo-500" rows="3">All core competency requirements have been configured. Synchronized automatically with Competency Grading workspace.</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Category Modal -->
+        <div id="editCategoryModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col">
+                <div class="bg-slate-950 p-4 border-b border-slate-800 flex justify-between items-center">
+                    <h3 id="modalCategoryTitle" class="text-sm font-bold text-white">Edit Category</h3>
+                    <div class="flex gap-2">
+                        <button onclick="addCompetencyRow()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded transition flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> Add Unit Row
+                        </button>
+                        <button onclick="saveAndCloseModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded transition">
+                            Save & Close
+                        </button>
+                    </div>
+                </div>
+                <div id="modalRowsContainer" class="p-4 space-y-2 bg-slate-900 text-xs max-h-96 overflow-y-auto">
+                    <!-- Dynamic Editable Rows -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleProfileMenu() {
+            document.getElementById('profileMenu').classList.toggle('hidden');
+        }
+
+        // Default competency structure
+        const defaultCompetencies = {
+            'Basic': [
+                { id: 1, title: 'Participate in workplace communication', status: 'C' },
+                { id: 2, title: 'Work in team environment', status: 'C' }
+            ],
+            'Common': [
+                { id: 3, title: 'Apply quality standards', status: 'C' },
+                { id: 4, title: 'Perform computer operations', status: 'NYC' },
+                { id: 5, title: 'Perform mensuration and calculation', status: 'C' }
+            ],
+            'Core': [
+                { id: 6, title: 'Install and configure computer systems', status: 'C' },
+                { id: 7, title: 'Set up computer networks', status: 'NYC' }
+            ]
+        };
+
+        let activeCompetencies = JSON.parse(localStorage.getItem('competencyData')) || defaultCompetencies;
+        let currentEditingCategory = null;
+
+        function saveCompetencies() {
+            localStorage.setItem('competencyData', JSON.stringify(activeCompetencies));
+        }
+
+        function renderCharts() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = Object.keys(activeCompetencies).map(cat => `
+                <div class="border border-slate-800 rounded-lg overflow-hidden">
+                    <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-white">${cat} Competencies (${activeCompetencies[cat].length} Units)</h3>
+                        <button onclick="openCategoryModal('${cat}')" class="text-indigo-400 hover:text-indigo-300 text-xs font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Category
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 divide-y divide-slate-800 text-xs">
+                        ${activeCompetencies[cat].map(item => `
+                            <div class="flex justify-between items-center p-3 hover:bg-slate-800/50 transition">
+                                <span class="text-slate-300 font-medium">${item.title}</span>
+                                <span class="font-bold px-2.5 py-0.5 rounded text-[10px] ${item.status === 'C' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/50' : 'bg-red-950 text-red-400 border border-red-800/50'}">
+                                    ${item.status === 'C' ? 'C - Competent' : 'NYC - Not Yet Competent'}
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCategoryModal(cat) {
+            currentEditingCategory = cat;
+            document.getElementById('modalCategoryTitle').textContent = `Manage ${cat} Units`;
+            renderModalRows();
+            document.getElementById('editCategoryModal').classList.remove('hidden');
+        }
+
+        function renderModalRows() {
+            const container = document.getElementById('modalRowsContainer');
+            const items = activeCompetencies[currentEditingCategory];
+
+            container.innerHTML = items.map((item, index) => `
+                <div class="flex items-center gap-3 bg-slate-950 p-2.5 border border-slate-800 rounded-lg">
+                    <input type="text" value="${item.title}" onchange="updateRowTitle(${index}, this.value)" class="flex-1 bg-slate-900 border border-slate-700 rounded p-1.5 text-slate-200 text-xs outline-none focus:border-indigo-500">
+                    <select onchange="updateRowStatus(${index}, this.value)" class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-white">
+                        <option value="C" ${item.status === 'C' ? 'selected' : ''}>C (Competent)</option>
+                        <option value="NYC" ${item.status === 'NYC' ? 'selected' : ''}>NYC (Not Yet Competent)</option>
+                    </select>
+                    <button onclick="deleteRow(${index})" class="text-slate-500 hover:text-red-400 p-1.5"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function updateRowTitle(index, val) {
+            activeCompetencies[currentEditingCategory][index].title = val;
+        }
+
+        function updateRowStatus(index, val) {
+            activeCompetencies[currentEditingCategory][index].status = val;
+        }
+
+        function addCompetencyRow() {
+            activeCompetencies[currentEditingCategory].push({
+                id: Date.now(),
+                title: 'New Unit Competency Title',
+                status: 'C'
+            });
+            renderModalRows();
+        }
+
+        function deleteRow(index) {
+            activeCompetencies[currentEditingCategory].splice(index, 1);
+            renderModalRows();
+        }
+
+        function saveAndCloseModal() {
+            saveCompetencies();
+            renderCharts();
+            document.getElementById('editCategoryModal').classList.add('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCharts();
+            const profile = JSON.parse(localStorage.getItem('trainerProfile')) || {};
+            if(profile.name) document.getElementById('sidebarName').textContent = profile.name;
+            if(profile.email) document.getElementById('sidebarEmail').textContent = profile.email;
+            if(profile.avatar) {
+                const el = document.getElementById('sidebarAvatar');
+                el.style.backgroundImage = `url(${profile.avatar})`;
+                el.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
