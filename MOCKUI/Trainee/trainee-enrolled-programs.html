@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCCTEST Portal - Enrolled Programs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans antialiased m-0 p-0">
+<div class="flex h-screen w-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0">
+        <div class="p-5 border-b border-slate-800 bg-slate-950">
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> MCCTEST Portal</h1>
+            <p class="text-xs text-slate-400 mt-1">Trainee Portal</p>
+        </div>
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+            <a href="trainee-enrolled-programs.html" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow"><i class="fa-solid fa-book-open w-4"></i> Enrolled Programs</a>
+            <a href="trainee-dropout.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-right-from-bracket w-4"></i> Program Dropout</a>
+            <a href="trainee-clearance-request.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-file-circle-check w-4"></i> Clearance &amp; Certificate</a>
+            <a href="trainee-profile.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-circle-user w-4"></i> Profile</a>
+        </nav>
+        <div class="p-4 border-t border-slate-800 bg-slate-950">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs">J</div>
+                <div class="overflow-hidden">
+                    <p class="text-xs font-semibold text-white truncate">John Doe</p>
+                    <p class="text-[10px] text-slate-400 truncate">trainee@mcctest.edu</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-white" id="main-content">
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+            <div>
+                <h2 class="text-base font-bold text-gray-800" id="page-title">Enrolled Programs</h2>
+                <p class="text-[11px] text-gray-500">File: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">trainee-enrolled-programs.html</code></p>
+            </div>
+            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full flex items-center gap-1.5">
+                <span class="w-2 h-2 bg-indigo-600 rounded-full inline-block animate-pulse"></span> MCCTEST Trainee System Online
+            </span>
+        </header>
+
+        <!-- VIEW: Program List -->
+        <div id="view-program-list" class="flex-1 overflow-y-auto p-8 bg-gray-50">
+            <div class="max-w-5xl mx-auto space-y-6">
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <div class="border-b border-gray-200 pb-3 mb-5">
+                        <h3 class="text-sm font-bold text-gray-900">Enrolled Programs</h3>
+                        <p class="text-[11px] text-gray-500 mt-0.5">Select a program to view details and progress.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Program Card 1 -->
+                        <div class="border border-gray-200 rounded-xl overflow-hidden hover:border-indigo-400 transition group cursor-pointer" onclick="showProgramDetail()">
+                            <div class="h-28 bg-slate-200 flex items-center justify-center relative">
+                                <i class="fa-solid fa-image text-slate-400 text-3xl"></i>
+                                <button class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-white border border-gray-300 text-xs font-semibold text-gray-700 rounded-lg shadow hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition" onclick="event.stopPropagation(); showProgramDetail()">
+                                    view
+                                </button>
+                            </div>
+                            <div class="p-3">
+                                <p class="text-xs font-bold text-gray-900 group-hover:text-indigo-600 transition">NC2-COOKERY &bull; Cookery NC II</p>
+                                <p class="text-[10px] text-gray-500 mt-0.5">Jan 2026 – Jun 2026 &bull; Trainer: Maria Santos</p>
+                            </div>
+                        </div>
+                        <!-- Program Card 2 (no view button — inactive) -->
+                        <div class="border border-gray-200 rounded-xl overflow-hidden opacity-60">
+                            <div class="h-28 bg-slate-200 flex items-center justify-center">
+                                <i class="fa-solid fa-image text-slate-400 text-3xl"></i>
+                            </div>
+                            <div class="p-3">
+                                <p class="text-xs font-bold text-gray-900">NC2-SMAW &bull; Shielded Metal Arc Welding NC II</p>
+                                <p class="text-[10px] text-gray-500 mt-0.5">Jul 2025 – Dec 2025 &bull; Trainer: Roberto Cruz</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: Program Detail -->
+        <div id="view-program-detail" class="flex-1 overflow-y-auto p-8 bg-gray-50 hidden">
+            <div class="max-w-5xl mx-auto space-y-6">
+
+                <!-- Breadcrumb back -->
+                <button onclick="showProgramList()" class="flex items-center gap-1.5 text-xs text-indigo-600 hover:text-indigo-800 font-semibold transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Enrolled Programs
+                </button>
+
+                <!-- Program Header -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-lg bg-slate-200 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-image text-slate-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-gray-900">NC2-COOKERY &bull; Cookery NC II</h3>
+                            <p class="text-[11px] text-gray-500 mt-0.5">CB | Batch #12 &bull; Jan 2026 – Jun 2026 &bull; Trainer: Maria Santos</p>
+                        </div>
+                    </div>
+
+                    <!-- Overall Progress -->
+                    <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+                        <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">Overall Progress</p>
+                        <div class="flex gap-8 mt-2">
+                            <div>
+                                <p class="text-xs text-gray-500">Competencies Completed</p>
+                                <p class="text-lg font-bold text-gray-900">7 <span class="text-sm text-gray-400">/ 12</span></p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Absences</p>
+                                <p class="text-lg font-bold text-gray-900">2</p>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-1.5 mt-3">
+                            <div class="bg-indigo-600 h-1.5 rounded-full" style="width: 58%"></div>
+                        </div>
+                        <p class="text-[10px] text-gray-400">58% completed</p>
+                    </div>
+
+                    <!-- Chart Buttons -->
+                    <div class="flex gap-3 mt-4">
+                        <button onclick="showChart('progress')" class="px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-bar"></i> View Progress Chart
+                        </button>
+                        <button onclick="showChart('achievement')" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-50 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-trophy"></i> View Achievement Chart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chart Area (hidden until button clicked) -->
+                <div id="chart-area" class="hidden bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-900" id="chart-title">Progress Chart</h4>
+                            <p class="text-[11px] text-gray-500">NC2-COOKERY &bull; Cookery NC II CB | Batch #12</p>
+                            <p class="text-[10px] text-gray-400">Jan 2026 – Jun 2026 &bull; Trainer: Maria Santos</p>
+                        </div>
+                    </div>
+
+                    <!-- Chart content with PO tabs -->
+                    <div class="p-6 space-y-5">
+                        <!-- Section: Basic -->
+                        <div>
+                            <h5 class="text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Basic</h5>
+                            <div class="rounded-lg overflow-hidden border border-gray-100">
+                                <div class="divide-y divide-gray-100">
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <div>
+                                            <p class="text-xs font-semibold text-gray-800">PO1: Apply food safety and sanitation principles</p>
+                                            <div class="flex gap-3 mt-1">
+                                                <button onclick="toggleSubtab(this)" class="text-[10px] text-indigo-600 hover:underline font-medium">PO1.1 ▾</button>
+                                                <button onclick="toggleSubtab(this)" class="text-[10px] text-indigo-600 hover:underline font-medium">PO1.2 ▾</button>
+                                            </div>
+                                            <div class="hidden mt-2 ml-2 space-y-1 subtab-content">
+                                                <p class="text-[10px] text-gray-500 pl-2 border-l-2 border-indigo-200">PO1.1 – Identify food safety hazards <span class="ml-2 text-emerald-600 font-semibold">C</span></p>
+                                                <p class="text-[10px] text-gray-500 pl-2 border-l-2 border-indigo-200">PO1.2 – Apply personal hygiene standards <span class="ml-2 text-emerald-600 font-semibold">C</span></p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                    </div>
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <p class="text-xs font-semibold text-gray-800">PO2: Perform mise en place</p>
+                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                    </div>
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <p class="text-xs font-semibold text-gray-800">PO3: Prepare and cook egg dishes</p>
+                                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">NYC</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Common -->
+                        <div>
+                            <h5 class="text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Common</h5>
+                            <div class="rounded-lg overflow-hidden border border-gray-100">
+                                <div class="divide-y divide-gray-100">
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <p class="text-xs font-semibold text-gray-800">PO4: Maintain kitchen tools and equipment</p>
+                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                    </div>
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <p class="text-xs font-semibold text-gray-800">PO5: Provide effective customer service</p>
+                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                    </div>
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <p class="text-xs font-semibold text-gray-800">PO6: Maintain safe and clean environment</p>
+                                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">NYC</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Core -->
+                        <div>
+                            <h5 class="text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Core</h5>
+                            <div class="rounded-lg overflow-hidden border border-gray-100">
+                                <div class="divide-y divide-gray-100">
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <p class="text-xs font-semibold text-gray-800">PO7: Prepare stocks, sauces, and soups</p>
+                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                    </div>
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <p class="text-xs font-semibold text-gray-800">PO8: Prepare and cook meat dishes</p>
+                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                    </div>
+                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
+                                        <p class="text-xs font-semibold text-gray-800">PO9: Prepare and present desserts</p>
+                                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">NYC</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Remarks -->
+                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                            <p class="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">Remarks</p>
+                            <p class="text-xs text-gray-600 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Announcements -->
+                <div class="bg-white border border-gray-200 rounded-xl shadow-sm">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h4 class="text-sm font-bold text-gray-900">Recent Announcements</h4>
+                        <p class="text-[11px] text-gray-500">Showing last 7 days</p>
+                    </div>
+                    <div class="px-6 py-12 text-center">
+                        <i class="fa-regular fa-bell-slash text-2xl text-gray-300 mb-2"></i>
+                        <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest">No Announcement</p>
+                        <p class="text-[11px] text-gray-400 mt-1">No announcements in the last 7 days.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+function showProgramDetail() {
+    document.getElementById('view-program-list').classList.add('hidden');
+    document.getElementById('view-program-detail').classList.remove('hidden');
+    document.getElementById('page-title').textContent = 'Enrolled Programs › Cookery NC II';
+}
+function showProgramList() {
+    document.getElementById('view-program-detail').classList.add('hidden');
+    document.getElementById('view-program-list').classList.remove('hidden');
+    document.getElementById('page-title').textContent = 'Enrolled Programs';
+    document.getElementById('chart-area').classList.add('hidden');
+}
+function showChart(type) {
+    const area = document.getElementById('chart-area');
+    area.classList.remove('hidden');
+    document.getElementById('chart-title').textContent = type === 'progress' ? 'Progress Chart' : 'Achievement Chart';
+    area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function toggleSubtab(btn) {
+    const parent = btn.closest('.flex');
+    const content = parent.querySelector('.subtab-content');
+    if (content) {
+        content.classList.toggle('hidden');
+        btn.textContent = btn.textContent.includes('▾') ? btn.textContent.replace('▾','▸') : btn.textContent.replace('▸','▾');
+    }
+}
+</script>
+</body>
+</html>
