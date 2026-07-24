@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack - Program Management Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans antialiased m-0 p-0">
+
+    <div class="flex h-screen w-screen overflow-hidden">
+        <!-- Admin Unified Sidebar -->
+        <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0">
+            <div class="p-5 border-b border-slate-800 bg-slate-950">
+                <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+                <p class="text-xs text-slate-400 mt-1">Administrator Portal (MCCTEST)</p>
+            </div>
+            
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+                <a href="admin-dashboard.html" id="nav-dashboard" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+                <a href="admin-trainee-management.html" id="nav-trainee" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-user-graduate w-4"></i> Trainee Management</a>
+                <a href="admin-user-management.html" id="nav-user" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-users-gear w-4"></i> User Management</a>
+                <a href="admin-program-management.html" id="nav-program" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow transition"><i class="fa-solid fa-book-open w-4"></i> Program Management</a>
+                <a href="admin-certificate-management.html" id="nav-certificate" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-certificate w-4"></i> Certificate Management</a>
+                <a href="admin-batch-management.html" id="nav-batch" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-layer-group w-4"></i> Batch Management</a>
+                <a href="admin-withdrawal-management.html" id="nav-withdrawal" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-user-minus w-4"></i> Withdrawal Management</a>
+                <a href="admin-announcement-management.html" id="nav-announcements" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-bullhorn w-4"></i> Announcements</a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">A</div>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-semibold text-white truncate">John Doe</p>
+                        <p class="text-[10px] text-slate-400 truncate">admin@skilltrack.edu</p>
+                    </div>
+                </div>
+                <a href="login.html" title="Logout" class="text-slate-400 hover:text-white text-xs transition"><i class="fa-solid fa-right-from-bracket"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">Program Management Module</h2>
+                    <p class="text-[11px] text-gray-500">File Name: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">admin-program-management.html</code></p>
+                </div>
+                <button onclick="showAddProgramForm()" class="px-3.5 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-medium hover:bg-indigo-700 transition flex items-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-plus"></i> Add New MCCTEST Program
+                </button>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-6 bg-gray-50">
+                <!-- Overview Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-7xl mx-auto">
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-1">
+                        <p class="text-xs font-semibold text-gray-500 uppercase">Active Programs</p>
+                        <p class="text-3xl font-bold text-gray-900">11</p>
+                        <p class="text-[11px] text-indigo-600 font-medium">MCCTEST Curriculum Catalog</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-1">
+                        <p class="text-xs font-semibold text-gray-500 uppercase">Total Competencies</p>
+                        <p class="text-3xl font-bold text-gray-900">142</p>
+                        <p class="text-[11px] text-emerald-600 font-medium">Core & Basic Competencies</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-1">
+                        <p class="text-xs font-semibold text-gray-500 uppercase">Assigned Trainers</p>
+                        <p class="text-3xl font-bold text-gray-900">38</p>
+                        <p class="text-[11px] text-gray-500 font-medium">Instructors & Assessor Roster</p>
+                    </div>
+                </div>
+
+                <!-- Program Directory Table Card -->
+                <div id="program-table-card" class="bg-white border border-gray-200 rounded-xl shadow-sm max-w-7xl mx-auto overflow-hidden">
+                    <div class="p-4 border-b border-gray-200 flex flex-col md:flex-row gap-3 justify-between items-center bg-gray-50/50">
+                        <div class="relative w-full md:w-80">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+                            <input type="text" placeholder="Search MCCTEST Program..." class="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Table showing MCCTEST Programs -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-100 text-gray-600 font-semibold uppercase text-[10px] tracking-wider border-b">
+                                <tr>
+                                    <th class="py-3 px-4">Program Code</th>
+                                    <th class="py-3 px-4">Program Name</th>
+                                    <th class="py-3 px-4">Duration</th>
+                                    <th class="py-3 px-4">Active Batches</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 text-gray-700">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-SMAW</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Shielded Metal Arc Welding (SMAW) NC II</td>
+                                    <td class="py-3 px-4">268 Hours</td>
+                                    <td class="py-3 px-4 font-mono">3 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Shielded Metal Arc Welding (SMAW) NC II')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-HILOT</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Hilot (Wellness Massage) NC II</td>
+                                    <td class="py-3 px-4">120 Hours</td>
+                                    <td class="py-3 px-4 font-mono">2 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Hilot (Wellness Massage) NC II')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-EIM</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Electrical Installation & Maintenance (EIM) NC II</td>
+                                    <td class="py-3 px-4">196 Hours</td>
+                                    <td class="py-3 px-4 font-mono">4 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Electrical Installation & Maintenance (EIM) NC II')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-CSS</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Computer System Servicing</td>
+                                    <td class="py-3 px-4">280 Hours</td>
+                                    <td class="py-3 px-4 font-mono">5 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Computer System Servicing')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-BPP</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Bread & Pastry Production</td>
+                                    <td class="py-3 px-4">141 Hours</td>
+                                    <td class="py-3 px-4 font-mono">2 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Bread & Pastry Production')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-COOK</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Cookery</td>
+                                    <td class="py-3 px-4">316 Hours</td>
+                                    <td class="py-3 px-4 font-mono">3 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Cookery')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-AUTO</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Automotive</td>
+                                    <td class="py-3 px-4">240 Hours</td>
+                                    <td class="py-3 px-4 font-mono">2 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Automotive')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-CAD</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">AutoCad</td>
+                                    <td class="py-3 px-4">80 Hours</td>
+                                    <td class="py-3 px-4 font-mono">1 Batch</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('AutoCad')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-BEAUTY</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Beauty Care</td>
+                                    <td class="py-3 px-4">160 Hours</td>
+                                    <td class="py-3 px-4 font-mono">2 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Beauty Care')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-HAIR</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Hairdressing</td>
+                                    <td class="py-3 px-4">120 Hours</td>
+                                    <td class="py-3 px-4 font-mono">2 Batches</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Hairdressing')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-600">PRG-BARBER</td>
+                                    <td class="py-3 px-4 font-bold text-gray-900">Barbering</td>
+                                    <td class="py-3 px-4">100 Hours</td>
+                                    <td class="py-3 px-4 font-mono">1 Batch</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">ACTIVE</span></td>
+                                    <td class="py-3 px-4 text-center"><button onclick="editProgram('Barbering')" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg transition font-medium">Edit / View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Program Form Panel (Add / Edit) -->
+                <div id="program-form-panel" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm max-w-7xl mx-auto space-y-6 hidden">
+                    <div class="border-b pb-3 flex justify-between items-center">
+                        <h3 class="text-base font-bold text-gray-900" id="program-form-title">Add MCCTEST Program</h3>
+                        <span class="text-xs text-gray-400 font-mono">Curriculum Spec</span>
+                    </div>
+
+                    <form id="program-form" class="space-y-4 text-xs">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div><label class="block text-gray-500 mb-1">Program Code *</label><input type="text" id="p-code" placeholder="e.g. PRG-SMAW" required class="w-full p-2 border border-gray-300 rounded-lg font-mono"></div>
+                            <div><label class="block text-gray-500 mb-1">Program Title *</label><input type="text" id="p-title" placeholder="Program Title" required class="w-full p-2 border border-gray-300 rounded-lg"></div>
+                            <div><label class="block text-gray-500 mb-1">Nominal Duration (Hours) *</label><input type="text" id="p-hours" placeholder="e.g. 268 Hours" required class="w-full p-2 border border-gray-300 rounded-lg"></div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-500 mb-1">Course Description</label>
+                            <textarea rows="3" class="w-full p-2 border border-gray-300 rounded-lg" placeholder="Enter vocational training objectives and competencies..."></textarea>
+                        </div>
+
+                        <div class="pt-4 border-t flex justify-end items-center gap-3">
+                            <button type="button" onclick="hideProgramForm()" class="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-100 transition">Cancel</button>
+                            <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-medium">Save Program</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showAddProgramForm() {
+            document.getElementById('program-table-card').classList.add('hidden');
+            document.getElementById('program-form-panel').classList.remove('hidden');
+            document.getElementById('program-form-title').innerText = 'Add New MCCTEST Program';
+        }
+
+        function editProgram(title) {
+            document.getElementById('program-table-card').classList.add('hidden');
+            document.getElementById('program-form-panel').classList.remove('hidden');
+            document.getElementById('program-form-title').innerText = 'Edit Program: ' + title;
+            document.getElementById('p-title').value = title;
+        }
+
+        function hideProgramForm() {
+            document.getElementById('program-form-panel').classList.add('hidden');
+            document.getElementById('program-table-card').classList.remove('hidden');
+        }
+
+        document.getElementById('program-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('SUCCESS: Program curriculum settings updated successfully!');
+            hideProgramForm();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 font-sans antialiased m-0 p-0">
+
+    <div class="flex h-screen w-screen overflow-hidden">
+        <!-- Admin Unified Sidebar -->
+        <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0">
+            <div class="p-5 border-b border-slate-800 bg-slate-950">
+                <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+                <p class="text-xs text-slate-400 mt-1">Administrator Portal (MCCTEST)</p>
+            </div>
+            
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+                <a href="admin-dashboard.html" id="nav-dashboard" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow transition"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+                <a href="admin-trainee-management.html" id="nav-trainee" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-user-graduate w-4"></i> Trainee Management</a>
+                <a href="admin-user-management.html" id="nav-user" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-users-gear w-4"></i> User Management</a>
+                <a href="admin-program-management.html" id="nav-program" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-book-open w-4"></i> Program Management</a>
+                <a href="admin-certificate-management.html" id="nav-certificate" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-certificate w-4"></i> Certificate Management</a>
+                <a href="admin-batch-management.html" id="nav-batch" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-layer-group w-4"></i> Batch Management</a>
+                <a href="admin-withdrawal-management.html" id="nav-withdrawal" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-user-minus w-4"></i> Withdrawal Management</a>
+                <a href="admin-announcement-management.html" id="nav-announcements" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-bullhorn w-4"></i> Announcements</a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">A</div>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-semibold text-white truncate">John Doe</p>
+                        <p class="text-[10px] text-slate-400 truncate">admin@skilltrack.edu</p>
+                    </div>
+                </div>
+                <a href="login.html" title="Logout" class="text-slate-400 hover:text-white text-xs transition"><i class="fa-solid fa-right-from-bracket"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">Administrator Dashboard</h2>
+                    <p class="text-[11px] text-gray-500">File Name: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">admin-dashboard.html</code></p>
+                </div>
+                <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-medium rounded-full flex items-center gap-1.5">
+                    <span class="w-2 h-2 bg-emerald-600 rounded-full animate-pulse"></span> System Operational
+                </span>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-6 bg-gray-50">
+                <!-- Overview Metric Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-7xl mx-auto">
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center text-gray-500 text-xs font-semibold">
+                            <span>Pending Withdrawals</span>
+                            <i class="fa-solid fa-user-minus text-amber-500 text-base"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-900">12</p>
+                        <p class="text-[11px] text-amber-600 font-semibold"><i class="fa-solid fa-clock mr-1"></i> 4 requested this week</p>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center text-gray-500 text-xs font-semibold">
+                            <span>Total System Users</span>
+                            <i class="fa-solid fa-users text-indigo-600 text-base"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-900">1,248</p>
+                        <p class="text-[11px] text-emerald-600 font-semibold"><i class="fa-solid fa-arrow-up mr-1"></i> +18 new this week</p>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center text-gray-500 text-xs font-semibold">
+                            <span>Certificates Issued</span>
+                            <i class="fa-solid fa-certificate text-emerald-600 text-base"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-900">892</p>
+                        <p class="text-[11px] text-gray-500 font-medium">This Current Semester</p>
+                    </div>
+                </div>
+
+                <!-- Main Analytics Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+                    <!-- Analytics & Dynamic Charts Container -->
+                    <div class="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-6 shadow-sm space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-4 gap-3">
+                            <div>
+                                <h3 class="text-base font-bold text-gray-900">System Analytics</h3>
+                                <p class="text-xs text-gray-500">Real-time performance indicators and enrollment trends.</p>
+                            </div>
+                            <!-- Navigation Tabs -->
+                            <div class="flex flex-wrap gap-1 bg-gray-100 p-1 rounded-lg text-[11px] font-medium">
+                                <button id="analytics-tab-enrollment" onclick="switchAnalytics('enrollment')" class="analytics-tab px-2.5 py-1 bg-white text-indigo-700 shadow-xs rounded-md font-semibold transition">Enrollment</button>
+                                <button id="analytics-tab-programs" onclick="switchAnalytics('programs')" class="analytics-tab px-2.5 py-1 text-gray-600 hover:text-gray-900 transition">Programs</button>
+                                <button id="analytics-tab-batches" onclick="switchAnalytics('batches')" class="analytics-tab px-2.5 py-1 text-gray-600 hover:text-gray-900 transition">Batches</button>
+                                <button id="analytics-tab-certificates" onclick="switchAnalytics('certificates')" class="analytics-tab px-2.5 py-1 text-gray-600 hover:text-gray-900 transition">Certificates</button>
+                                <button id="analytics-tab-competencies" onclick="switchAnalytics('competencies')" class="analytics-tab px-2.5 py-1 text-gray-600 hover:text-gray-900 transition">Competencies</button>
+                            </div>
+                        </div>
+
+                        <!-- Charts Display Viewport -->
+                        <div class="space-y-4">
+                            <!-- Enrollment Tab (Smooth Area Line Chart) -->
+                            <div id="analytics-enrollment" class="analytics-panel space-y-3">
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <span>Monthly Intake Growth & Target Progression</span>
+                                    <span class="text-[11px] font-semibold text-emerald-600">+18.2% vs previous term</span>
+                                </div>
+                                <div class="relative h-64 w-full bg-gray-50 rounded-xl p-3 border border-gray-100">
+                                    <canvas id="chart-enrollment"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Programs Tab (Horizontal Grouped Bar Chart) -->
+                            <div id="analytics-programs" class="analytics-panel hidden space-y-3">
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <span>Program Applications vs Enrolled Trainees</span>
+                                    <span class="text-[11px] font-semibold text-indigo-600">Top Demand Skill Tracks</span>
+                                </div>
+                                <div class="relative h-64 w-full bg-gray-50 rounded-xl p-3 border border-gray-100">
+                                    <canvas id="chart-programs"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Batches Tab (Stacked Bar Chart) -->
+                            <div id="analytics-batches" class="analytics-panel hidden space-y-3">
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <span>Batch Status Breakdown per Quarter</span>
+                                    <span class="text-[11px] font-semibold text-emerald-600">Operational Stability</span>
+                                </div>
+                                <div class="relative h-64 w-full bg-gray-50 rounded-xl p-3 border border-gray-100">
+                                    <canvas id="chart-batches"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Certificates Tab (Doughnut Chart) -->
+                            <div id="analytics-certificates" class="analytics-panel hidden space-y-3">
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <span>Certification Issuance & Processing Pipeline</span>
+                                    <span class="text-[11px] font-semibold text-indigo-600">892 Issued Total</span>
+                                </div>
+                                <div class="relative h-64 w-full bg-gray-50 rounded-xl p-3 border border-gray-100 flex items-center justify-center">
+                                    <canvas id="chart-certificates"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Competencies Tab (Radar Skill Chart) -->
+                            <div id="analytics-competencies" class="analytics-panel hidden space-y-3">
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <span>Institutional Competency Mastery Rating (%)</span>
+                                    <span class="text-[11px] font-semibold text-emerald-600">Target Standard: 80%+</span>
+                                </div>
+                                <div class="relative h-64 w-full bg-gray-50 rounded-xl p-3 border border-gray-100 flex items-center justify-center">
+                                    <canvas id="chart-competencies"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Notifications Sidebar -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm space-y-4">
+                        <div class="border-b pb-3 flex justify-between items-center">
+                            <h3 class="text-sm font-bold text-gray-900">Notifications</h3>
+                            <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 text-[10px] font-bold rounded-full">5 New</span>
+                        </div>
+                        <div class="space-y-3 text-xs divide-y divide-gray-100">
+                            <div class="pt-2 space-y-1">
+                                <p class="font-semibold text-gray-800">Batch #2026-A Clearance Complete</p>
+                                <p class="text-gray-500 text-[11px]">25 trainees in Computer System Servicing are cleared for certification.</p>
+                                <p class="text-[10px] text-gray-400 font-mono">10 mins ago</p>
+                            </div>
+                            <div class="pt-3 space-y-1">
+                                <p class="font-semibold text-gray-800">Withdrawal Request Submitted</p>
+                                <p class="text-gray-500 text-[11px]">Trainee ID <span class="font-mono text-slate-700">TRN-8842</span> requested course withdrawal.</p>
+                                <p class="text-[10px] text-gray-400 font-mono">1 hour ago</p>
+                            </div>
+                            <div class="pt-3 space-y-1">
+                                <p class="font-semibold text-gray-800">New Program Creation</p>
+                                <p class="text-gray-500 text-[11px]">Registrar added new curriculum: Computer Literacy.</p>
+                                <p class="text-[10px] text-gray-400 font-mono">3 hours ago</p>
+                            </div>
+                            <div class="pt-3 space-y-1">
+                                <p class="font-semibold text-gray-800">User Account Locked</p>
+                                <p class="text-gray-500 text-[11px]">Multiple failed login attempts detected for user <span class="font-mono text-slate-700">usr_encoder3</span>.</p>
+                                <p class="text-[10px] text-gray-400 font-mono">Yesterday</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent System Activities -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm max-w-7xl mx-auto space-y-4">
+                    <div class="border-b pb-3">
+                        <h3 class="text-sm font-bold text-gray-900">Recent System Audit Activities</h3>
+                        <p class="text-[11px] text-gray-500">Real-time log of administrative and institutional actions.</p>
+                    </div>
+                    <div class="space-y-3 text-xs">
+                        <div class="flex items-center justify-between p-2.5 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-user-pen text-indigo-600"></i>
+                                <span><strong class="text-gray-800">Jane Doe (Registrar)</strong> updated profile information for Trainee <code class="font-mono text-indigo-600 bg-indigo-50 px-1 rounded">TRN-1001</code>.</span>
+                            </div>
+                            <span class="text-[10px] text-gray-400 font-mono">2026-07-24 14:32</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-key text-emerald-600"></i>
+                                <span><strong class="text-gray-800">John Doe (Admin)</strong> reset password for Encoder staff <code class="font-mono text-emerald-600 bg-emerald-50 px-1 rounded">enc_maria</code>.</span>
+                            </div>
+                            <span class="text-[10px] text-gray-400 font-mono">2026-07-24 11:15</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-plus-circle text-blue-600"></i>
+                                <span><strong class="text-gray-800">John Doe (Admin)</strong> published a new institutional announcement.</span>
+                            </div>
+                            <span class="text-[10px] text-gray-400 font-mono">2026-07-23 09:40</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js Engine Configurations Script -->
+    <script>
+        const chartInstances = {};
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Chart 1: Enrollment (Area Line)
+            const ctxEnrollment = document.getElementById('chart-enrollment').getContext('2d');
+            chartInstances.enrollment = new Chart(ctxEnrollment, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    datasets: [
+                        {
+                            label: 'Actual Enrolled',
+                            data: [120, 145, 175, 210, 195, 240, 280],
+                            borderColor: '#4f46e5',
+                            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'Target Goal',
+                            data: [100, 130, 160, 180, 200, 220, 250],
+                            borderColor: '#9ca3af',
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.4,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true, position: 'top', labels: { font: { size: 10 } } } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+                        y: { grid: { color: '#f3f4f6' }, ticks: { font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 2: Programs (Horizontal Grouped Bar)
+            const ctxPrograms = document.getElementById('chart-programs').getContext('2d');
+            chartInstances.programs = new Chart(ctxPrograms, {
+                type: 'bar',
+                data: {
+                    labels: ['CSS NC II', 'SMAW NC II', 'EIM NC II', 'Cookery', 'Beauty Care'],
+                    datasets: [
+                        {
+                            label: 'Applications Received',
+                            data: [110, 95, 85, 78, 60],
+                            backgroundColor: '#818cf8'
+                        },
+                        {
+                            label: 'Final Enrolled',
+                            data: [86, 74, 69, 61, 45],
+                            backgroundColor: '#4f46e5'
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true, position: 'top', labels: { font: { size: 10 } } } },
+                    scales: {
+                        x: { grid: { color: '#f3f4f6' }, ticks: { font: { size: 10 } } },
+                        y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 3: Batches (Stacked Bar Chart)
+            const ctxBatches = document.getElementById('chart-batches').getContext('2d');
+            chartInstances.batches = new Chart(ctxBatches, {
+                type: 'bar',
+                data: {
+                    labels: ['Q1-2026', 'Q2-2026', 'Q3-2026', 'Q4-2026 (Est)'],
+                    datasets: [
+                        { label: 'Completed', data: [18, 22, 12, 0], backgroundColor: '#10b981' },
+                        { label: 'In Progress', data: [2, 5, 14, 0], backgroundColor: '#4f46e5' },
+                        { label: 'Upcoming', data: [0, 1, 4, 15], backgroundColor: '#f59e0b' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true, position: 'top', labels: { font: { size: 10 } } } },
+                    scales: {
+                        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+                        y: { stacked: true, grid: { color: '#f3f4f6' }, ticks: { font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 4: Certificates (Doughnut Chart)
+            const ctxCertificates = document.getElementById('chart-certificates').getContext('2d');
+            chartInstances.certificates = new Chart(ctxCertificates, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Issued & Claimed', 'Ready for Pickup', 'Pending Review', 'On Hold'],
+                    datasets: [{
+                        data: [620, 126, 34, 3],
+                        backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#ef4444'],
+                        borderWidth: 2,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true, position: 'right', labels: { font: { size: 10 } } } },
+                    cutout: '65%'
+                }
+            });
+
+            // Chart 5: Competencies (Radar Skill Chart)
+            const ctxCompetencies = document.getElementById('chart-competencies').getContext('2d');
+            chartInstances.competencies = new Chart(ctxCompetencies, {
+                type: 'radar',
+                data: {
+                    labels: ['Core Technical Skills', 'Safety & Protocol', 'Practical Application', 'Theory Evaluation', 'Attendance Rate'],
+                    datasets: [
+                        {
+                            label: 'Current Batch Average',
+                            data: [88, 92, 81, 76, 95],
+                            fill: true,
+                            backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                            borderColor: '#4f46e5',
+                            pointBackgroundColor: '#4f46e5'
+                        },
+                        {
+                            label: 'Passing Threshold',
+                            data: [75, 75, 75, 75, 75],
+                            fill: false,
+                            borderColor: '#ef4444',
+                            borderDash: [4, 4],
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true, position: 'top', labels: { font: { size: 10 } } } },
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e5e7eb' },
+                            grid: { color: '#f3f4f6' },
+                            ticks: { display: false },
+                            pointLabels: { font: { size: 9 } }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Tab Switcher Controller Function
+        function switchAnalytics(tab) {
+            document.querySelectorAll('.analytics-tab').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-700', 'shadow-xs', 'font-semibold');
+                btn.classList.add('text-gray-600', 'hover:text-gray-900');
+            });
+
+            const activeBtn = document.getElementById('analytics-tab-' + tab);
+            activeBtn.classList.remove('text-gray-600', 'hover:text-gray-900');
+            activeBtn.classList.add('bg-white', 'text-indigo-700', 'shadow-xs', 'font-semibold');
+
+            document.querySelectorAll('.analytics-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            document.getElementById('analytics-' + tab).classList.remove('hidden');
+
+            // Trigger chart resize/update for accurate canvas rendering upon tab change
+            if (chartInstances[tab]) {
+                chartInstances[tab].resize();
+                chartInstances[tab].update();
+            }
+        }
+    </script>
+</body>
+</html>

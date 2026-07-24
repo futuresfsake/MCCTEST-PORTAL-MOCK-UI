@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack - Announcement Management Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans antialiased m-0 p-0">
+
+    <div class="flex h-screen w-screen overflow-hidden">
+        <!-- Admin Unified Sidebar -->
+        <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0">
+            <div class="p-5 border-b border-slate-800 bg-slate-950">
+                <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+                <p class="text-xs text-slate-400 mt-1">Administrator Portal (MCCTEST)</p>
+            </div>
+            
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+                <a href="admin-dashboard.html" id="nav-dashboard" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+                <a href="admin-trainee-management.html" id="nav-trainee" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-user-graduate w-4"></i> Trainee Management</a>
+                <a href="admin-user-management.html" id="nav-user" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-users-gear w-4"></i> User Management</a>
+                <a href="admin-program-management.html" id="nav-program" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-book-open w-4"></i> Program Management</a>
+                <a href="admin-certificate-management.html" id="nav-certificate" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-certificate w-4"></i> Certificate Management</a>
+                <a href="admin-batch-management.html" id="nav-batch" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-layer-group w-4"></i> Batch Management</a>
+                <a href="admin-withdrawal-management.html" id="nav-withdrawal" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-user-minus w-4"></i> Withdrawal Management</a>
+                <a href="admin-announcement-management.html" id="nav-announcements" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow transition"><i class="fa-solid fa-bullhorn w-4"></i> Announcements</a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">A</div>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-semibold text-white truncate">John Doe</p>
+                        <p class="text-[10px] text-slate-400 truncate">admin@skilltrack.edu</p>
+                    </div>
+                </div>
+                <a href="login.html" title="Logout" class="text-slate-400 hover:text-white text-xs transition"><i class="fa-solid fa-right-from-bracket"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">Announcement Management Module</h2>
+                    <p class="text-[11px] text-gray-500">File Name: <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">admin-announcement-management.html</code></p>
+                </div>
+                <button onclick="showPostForm()" class="px-3.5 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-medium hover:bg-indigo-700 transition flex items-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-paper-plane"></i> Post New Announcement
+                </button>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-6 bg-gray-50">
+                <!-- Form Post Box -->
+                <div id="post-form-card" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm max-w-7xl mx-auto space-y-4 hidden">
+                    <h3 class="text-sm font-bold text-gray-900 border-b pb-2">Broadcast System Announcement</h3>
+                    <form id="announcement-form" class="space-y-4 text-xs">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="block text-gray-500 mb-1">Headline / Subject Title *</label><input type="text" placeholder="e.g. Assessment Schedule Notice" required class="w-full p-2 border border-gray-300 rounded-lg"></div>
+                            <div>
+                                <label class="block text-gray-500 mb-1">Target Audience *</label>
+                                <select class="w-full p-2 border border-gray-300 rounded-lg bg-white">
+                                    <option>All Enrolled Trainees (MCCTEST)</option>
+                                    <option>Shielded Metal Arc Welding (SMAW) NC II Trainees Only</option>
+                                    <option>Electrical Installation & Maintenance (EIM) Trainees Only</option>
+                                    <option>All Instructors & Staff</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-500 mb-1">Announcement Body Content *</label>
+                            <textarea rows="4" placeholder="Type message body here..." required class="w-full p-2 border border-gray-300 rounded-lg"></textarea>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button type="button" onclick="hidePostForm()" class="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg">Cancel</button>
+                            <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium">Publish Announcement</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Search & Filter Bar Section -->
+                <div class="max-w-7xl mx-auto bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                        <!-- Search Keyword -->
+                        <div class="md:col-span-2 relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400"></i>
+                            <input type="text" id="search-input" onkeyup="filterAnnouncements()" placeholder="Search title or content..." class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500">
+                        </div>
+
+                        <!-- Date/Month Filter -->
+                        <div>
+                            <select id="month-filter" onchange="filterAnnouncements()" class="w-full p-2 border border-gray-300 rounded-lg bg-white text-gray-700 focus:outline-none focus:border-indigo-500">
+                                <option value="all">All Dates / Months</option>
+                                <option value="July 2026">July 2026</option>
+                                <option value="June 2026">June 2026</option>
+                            </select>
+                        </div>
+
+                        <!-- Audience Target Filter -->
+                        <div>
+                            <select id="target-filter" onchange="filterAnnouncements()" class="w-full p-2 border border-gray-300 rounded-lg bg-white text-gray-700 focus:outline-none focus:border-indigo-500">
+                                <option value="all">All Target Audiences</option>
+                                <option value="All Enrolled Trainees">All Enrolled Trainees</option>
+                                <option value="SMAW Trainees">SMAW Trainees</option>
+                                <option value="EIM Trainees Only">EIM Trainees Only</option>
+                                <option value="All Instructors & Staff">Instructors & Staff</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Published Feeds -->
+                <div class="max-w-7xl mx-auto space-y-4" id="feed-container">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500">Active Broadcast History</h3>
+                        <span id="result-count" class="text-xs text-gray-400 font-medium">Showing all announcements</span>
+                    </div>
+
+                    <!-- Feed Card 1 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="SMAW Trainees">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-bullhorn"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">Mandatory Assessment Orientation for SMAW NC II</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">July 22, 2026</span> by Administrator • Target: SMAW Trainees</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            All candidates under Shielded Metal Arc Welding (SMAW) NC II are requested to attend the pre-assessment orientation session scheduled at the main welding workshop on Monday at 9:00 AM.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 2 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="All Enrolled Trainees">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-bell"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">MCCTEST Vocational Skill Expo Registration Open</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">July 20, 2026</span> by Administrator • Target: All Enrolled Trainees</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            Registration is now open for the annual Skill Expo! Trainees from Cookery, Bread & Pastry, Barbering, and Beauty Care may submit their entries to their respective class advisers.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 3 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="All Instructors & Staff">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">Scheduled Laboratory Server Maintenance Notice</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">July 18, 2026</span> by Systems Admin • Target: All Instructors & Staff</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            Please be informed that the local network and computer lab server for Computer System Servicing will undergo maintenance this coming Saturday from 8:00 AM to 5:00 PM.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 4 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="EIM Trainees Only">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-calendar-check"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">Mid-Term Practical Evaluation Schedule - EIM NC II</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">July 15, 2026</span> by Administrator • Target: EIM Trainees Only</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            Mid-term practical evaluations for Batch 2026-EIM-A will commence next week. Complete wiring PPE is required upon entry into the workshop lab.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 5 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="All Enrolled Trainees">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-award"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">National Competency Certificate Distribution Batch 1</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">July 12, 2026</span> by Registrar Office • Target: All Enrolled Trainees</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            Trainees who completed their assessments last June may now claim their official certificates at Window 3 upon presenting a valid photo ID.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 6 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="All Instructors & Staff">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-utensils"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">Hygiene & Safety Inspection for Cookery & Pastry Labs</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">July 08, 2026</span> by Administrator • Target: All Instructors & Staff</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            Monthly health and sanitation inspections will be conducted in all kitchen labs on Thursday. Please ensure all equipment is cleaned and sanitized according to standard protocols.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 7 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="All Enrolled Trainees">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-user-plus"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">Upcoming Q3 Batch Enrollment Opening</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">July 05, 2026</span> by Admissions • Target: All Enrolled Trainees</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            Enrollment for Q3 vocational courses (Automotive, CAD Drafting, and Barbering) will officially open on August 1st. Early reservation is advised as seats are limited.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 8 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="All Enrolled Trainees">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">Soft Skills & Entrepreneurship Workshop Announcement</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">July 01, 2026</span> by Administrator • Target: All Enrolled Trainees</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            A mandatory seminar on small business management and career preparedness will be held at the main auditorium on Friday at 2:00 PM for all graduating trainees.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 9 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="All Enrolled Trainees">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">Updated Campus Safety & ID Inspection Protocols</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">June 28, 2026</span> by Security Office • Target: All Enrolled Trainees</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            Effective immediately, all trainees must tap their SkillTrack RFID cards at the main gate upon entry and exit. Visitors must log in at the guard house.
+                        </p>
+                    </div>
+
+                    <!-- Feed Card 10 -->
+                    <div class="announcement-card bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3" data-target="All Enrolled Trainees">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-handshake"></i></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900 feed-title">Industry Partner Placement Assistance Desk Open</h4>
+                                    <p class="text-[10px] text-gray-400">Posted on <span class="feed-date">June 20, 2026</span> by Career Placement • Target: All Enrolled Trainees</p>
+                                </div>
+                            </div>
+                            <button onclick="alert('Announcement archived.')" class="text-xs text-red-600 hover:underline">Archive Post</button>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed feed-body">
+                            Graduating trainees in SMAW, EIM, and Computer Servicing can drop off their resumes at the Placement Desk for immediate job matching with local partner industries.
+                        </p>
+                    </div>
+
+                    <!-- Empty State Box -->
+                    <div id="no-results" class="hidden bg-white border border-dashed border-gray-300 rounded-xl p-8 text-center text-gray-500 space-y-2">
+                        <i class="fa-solid fa-folder-open text-2xl text-gray-400"></i>
+                        <p class="text-xs font-semibold">No announcements found</p>
+                        <p class="text-[11px] text-gray-400">Try adjusting your keyword search or selected filters.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showPostForm() {
+            document.getElementById('post-form-card').classList.remove('hidden');
+        }
+        function hidePostForm() {
+            document.getElementById('post-form-card').classList.add('hidden');
+        }
+        document.getElementById('announcement-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('SUCCESS: System announcement broadcasted to trainees!');
+            hidePostForm();
+        });
+
+        // Filter & Search Functionality
+        function filterAnnouncements() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const selectedMonth = document.getElementById('month-filter').value;
+            const selectedTarget = document.getElementById('target-filter').value;
+            const cards = document.querySelectorAll('.announcement-card');
+            
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const title = card.querySelector('.feed-title').textContent.toLowerCase();
+                const body = card.querySelector('.feed-body').textContent.toLowerCase();
+                const dateText = card.querySelector('.feed-date').textContent;
+                const targetText = card.getAttribute('data-target');
+
+                // Check text match
+                const matchesQuery = title.includes(query) || body.includes(query);
+                
+                // Check month match
+                const matchesMonth = (selectedMonth === 'all') || dateText.includes(selectedMonth);
+
+                // Check target match
+                const matchesTarget = (selectedTarget === 'all') || targetText === selectedTarget;
+
+                if (matchesQuery && matchesMonth && matchesTarget) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Handle empty state display & summary text
+            const noResultsBox = document.getElementById('no-results');
+            const resultCountText = document.getElementById('result-count');
+
+            if (visibleCount === 0) {
+                noResultsBox.classList.remove('hidden');
+                resultCountText.textContent = '0 announcements found';
+            } else {
+                noResultsBox.classList.add('hidden');
+                resultCountText.textContent = `Showing ${visibleCount} announcement${visibleCount > 1 ? 's' : ''}`;
+            }
+        }
+    </script>
+</body>
+</html>
