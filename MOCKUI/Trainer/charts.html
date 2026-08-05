@@ -44,13 +44,13 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 p-8 overflow-y-auto bg-slate-950 text-slate-300 relative">
-        <div class="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-xl p-8 shadow-lg space-y-6">
+    <main class="flex-1 p-8 overflow-y-auto bg-white text-slate-900 relative">
+        <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-xl p-8 shadow-lg space-y-6">
             
             <div class="flex justify-between items-start">
                 <div>
-                    <h2 class="text-2xl font-bold text-white mb-1">Progress & Achievement Chart Manager</h2>
-                    <p class="text-xs text-indigo-400 font-semibold">Program Code - CSS NC2 | Batch 101</p>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-1">Progress & Achievement Chart Manager</h2>
+                    <p class="text-xs text-indigo-600 font-semibold">Program Code - CSS NC2 | Batch 101</p>
                 </div>
             </div>
 
@@ -60,31 +60,31 @@
             </div>
 
             <!-- Remarks -->
-            <div class="border border-slate-800 rounded-lg overflow-hidden">
-                <div class="bg-slate-950 px-4 py-3 border-b border-slate-800">
-                    <h3 class="text-sm font-bold text-white">Remarks & Observations</h3>
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+                <div class="bg-slate-50 px-4 py-3 border-b border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-900">Remarks & Observations</h3>
                 </div>
-                <div class="bg-slate-900 p-4">
-                    <textarea placeholder="Enter general batch assessment notes..." class="w-full bg-slate-950 border border-slate-800 rounded p-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-indigo-500" rows="3">All core competency requirements have been configured. Synchronized automatically with Competency Grading workspace.</textarea>
+                <div class="bg-white p-4">
+                    <textarea placeholder="Enter general batch assessment notes..." class="w-full bg-slate-100 border border-slate-300 rounded p-2 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500" rows="3">All core competency requirements have been configured. Synchronized automatically with Competency Grading workspace.</textarea>
                 </div>
             </div>
         </div>
 
         <!-- Edit Category Modal -->
         <div id="editCategoryModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col">
-                <div class="bg-slate-950 p-4 border-b border-slate-800 flex justify-between items-center">
-                    <h3 id="modalCategoryTitle" class="text-sm font-bold text-white">Edit Category</h3>
+            <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col">
+                <div class="bg-slate-50 p-4 border-b border-slate-200 flex justify-between items-center">
+                    <h3 id="modalCategoryTitle" class="text-sm font-bold text-slate-900">Edit Category</h3>
                     <div class="flex gap-2">
                         <button onclick="addCompetencyRow()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded transition flex items-center gap-1">
                             <i class="fa-solid fa-plus"></i> Add Unit Row
                         </button>
-                        <button onclick="saveAndCloseModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded transition">
+                        <button onclick="saveAndCloseModal()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-semibold rounded transition">
                             Save & Close
                         </button>
                     </div>
                 </div>
-                <div id="modalRowsContainer" class="p-4 space-y-2 bg-slate-900 text-xs max-h-96 overflow-y-auto">
+                <div id="modalRowsContainer" class="p-4 space-y-2 bg-slate-50 text-xs max-h-96 overflow-y-auto">
                     <!-- Dynamic Editable Rows -->
                 </div>
             </div>
@@ -123,18 +123,18 @@
         function renderCharts() {
             const container = document.getElementById('categoriesContainer');
             container.innerHTML = Object.keys(activeCompetencies).map(cat => `
-                <div class="border border-slate-800 rounded-lg overflow-hidden">
-                    <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex justify-between items-center">
-                        <h3 class="text-sm font-bold text-white">${cat} Competencies (${activeCompetencies[cat].length} Units)</h3>
-                        <button onclick="openCategoryModal('${cat}')" class="text-indigo-400 hover:text-indigo-300 text-xs font-semibold flex items-center gap-1">
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-slate-900">${cat} Competencies (${activeCompetencies[cat].length} Units)</h3>
+                        <button onclick="openCategoryModal('${cat}')" class="text-indigo-600 hover:text-indigo-500 text-xs font-semibold flex items-center gap-1">
                             <i class="fa-solid fa-pen-to-square"></i> Edit Category
                         </button>
                     </div>
-                    <div class="bg-slate-900 divide-y divide-slate-800 text-xs">
+                    <div class="bg-white divide-y divide-slate-200 text-xs">
                         ${activeCompetencies[cat].map(item => `
-                            <div class="flex justify-between items-center p-3 hover:bg-slate-800/50 transition">
-                                <span class="text-slate-300 font-medium">${item.title}</span>
-                                <span class="font-bold px-2.5 py-0.5 rounded text-[10px] ${item.status === 'C' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/50' : 'bg-red-950 text-red-400 border border-red-800/50'}">
+                            <div class="flex justify-between items-center p-3 hover:bg-slate-100 transition">
+                                <span class="text-slate-700 font-medium">${item.title}</span>
+                                <span class="font-bold px-2.5 py-0.5 rounded text-[10px] ${item.status === 'C' ? 'bg-emerald-100 text-emerald-600 border border-emerald-200' : 'bg-red-100 text-red-600 border border-red-200'}">
                                     ${item.status === 'C' ? 'C - Competent' : 'NYC - Not Yet Competent'}
                                 </span>
                             </div>

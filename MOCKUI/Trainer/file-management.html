@@ -44,11 +44,11 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 p-8 overflow-y-auto bg-slate-950 text-slate-300 relative">
+    <main class="flex-1 p-8 overflow-y-auto bg-white text-slate-900 relative">
         <div class="max-w-5xl mx-auto space-y-6">
             <div>
-                <h2 class="text-2xl font-bold text-white mb-2">File Management Repository</h2>
-                <p class="text-sm text-slate-400 leading-relaxed">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">File Management Repository</h2>
+                <p class="text-sm text-slate-500 leading-relaxed">
                     Filter files by category, search by Batch ID or document title, view files in an interactive popup, or download generated reports as PDF.
                 </p>
             </div>
@@ -56,21 +56,21 @@
             <!-- Category Pills -->
             <div class="flex gap-2">
                 <button id="tab-Masterlist" onclick="setCategory('Masterlist')" class="px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-full shadow transition">Masterlist</button>
-                <button id="tab-Progress" onclick="setCategory('Progress')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-full transition">Progress Chart</button>
-                <button id="tab-Achievement" onclick="setCategory('Achievement')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-full transition">Achievement Chart</button>
+                <button id="tab-Progress" onclick="setCategory('Progress')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-semibold rounded-full transition">Progress Chart</button>
+                <button id="tab-Achievement" onclick="setCategory('Achievement')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-semibold rounded-full transition">Achievement Chart</button>
             </div>
 
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg space-y-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-lg space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="relative flex-1 max-w-xs">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-500 text-xs"></i>
-                        <input id="searchInput" type="text" onkeyup="renderFiles()" placeholder="Search Batch ID or File..." class="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-3 py-2 text-white text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+                        <input id="searchInput" type="text" onkeyup="renderFiles()" placeholder="Search Batch ID or File..." class="w-full bg-slate-100 border border-slate-300 rounded-lg pl-8 pr-3 py-2 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
                 </div>
 
-                <div class="overflow-hidden rounded-lg border border-slate-800">
-                    <table class="w-full text-left text-xs text-slate-300">
-                        <thead class="bg-slate-950 text-slate-400 uppercase">
+                <div class="overflow-hidden rounded-lg border border-slate-200">
+                    <table class="w-full text-left text-xs text-slate-900">
+                        <thead class="bg-slate-100 text-slate-600 uppercase">
                             <tr>
                                 <th class="px-4 py-3 font-semibold">Document Title</th>
                                 <th class="px-4 py-3 font-semibold">Batch ID</th>
@@ -78,7 +78,7 @@
                                 <th class="px-4 py-3 font-semibold text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="filesTableBody" class="divide-y divide-slate-800 bg-slate-900">
+                        <tbody id="filesTableBody" class="divide-y divide-slate-200 bg-white">
                             <!-- Dynamic Content -->
                         </tbody>
                     </table>
@@ -88,24 +88,24 @@
 
         <!-- Popup Modal Card -->
         <div id="fileModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
-                <div class="flex justify-between items-start border-b border-slate-800 pb-3">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+                <div class="flex justify-between items-start border-b border-slate-200 pb-3">
                     <div>
-                        <h3 id="modalTitle" class="text-lg font-bold text-white">Document Details</h3>
-                        <p id="modalSub" class="text-xs text-indigo-400"></p>
+                        <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Document Details</h3>
+                        <p id="modalSub" class="text-xs text-indigo-600"></p>
                     </div>
-                    <button onclick="document.getElementById('fileModal').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    <button onclick="document.getElementById('fileModal').classList.add('hidden')" class="text-slate-500 hover:text-slate-900"><i class="fa-solid fa-xmark text-lg"></i></button>
                 </div>
-                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
-                    <div class="flex justify-between"><span class="text-slate-500">File Format:</span><span class="text-white font-mono">PDF Document</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Status:</span><span class="text-emerald-400 font-semibold">Verified & Signed</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Last Updated:</span><span class="text-slate-300">2026-05-18</span></div>
-                    <div class="border-t border-slate-800 pt-2 mt-2">
-                        <p class="text-slate-400 text-[11px] leading-relaxed">This record contains official competency assessment logs and compliance documentation for the target batch allocation.</p>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-700">
+                    <div class="flex justify-between"><span class="text-slate-500">File Format:</span><span class="text-slate-900 font-mono">PDF Document</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Status:</span><span class="text-emerald-600 font-semibold">Verified & Signed</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Last Updated:</span><span class="text-slate-700">2026-05-18</span></div>
+                    <div class="border-t border-slate-200 pt-2 mt-2">
+                        <p class="text-slate-600 text-[11px] leading-relaxed">This record contains official competency assessment logs and compliance documentation for the target batch allocation.</p>
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button onclick="document.getElementById('fileModal').classList.add('hidden')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-lg transition">Close</button>
+                    <button onclick="document.getElementById('fileModal').classList.add('hidden')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-semibold rounded-lg transition">Close</button>
                     <button id="modalDownloadBtn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-download"></i> Download PDF
                     </button>
@@ -154,14 +154,14 @@
             }
 
             tbody.innerHTML = filtered.map(f => `
-                <tr class="hover:bg-slate-800/50 transition">
-                    <td class="px-4 py-3 text-white font-medium flex items-center gap-2">
-                        <i class="fa-solid fa-file-pdf text-red-400 text-sm"></i> ${f.name}
+                <tr class="hover:bg-slate-100 transition">
+                    <td class="px-4 py-3 text-slate-900 font-medium flex items-center gap-2 bg-white">
+                        <i class="fa-solid fa-file-pdf text-red-500 text-sm"></i> ${f.name}
                     </td>
-                    <td class="px-4 py-3 text-slate-300">BATCH ${f.batch}</td>
-                    <td class="px-4 py-3 text-slate-400">${f.year}</td>
-                    <td class="px-4 py-3 text-right space-x-2">
-                        <button onclick="viewCard('${f.name}', '${f.batch}')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-indigo-400 font-semibold text-[10px] rounded transition">
+                    <td class="px-4 py-3 text-slate-700 bg-white">BATCH ${f.batch}</td>
+                    <td class="px-4 py-3 text-slate-600 bg-white">${f.year}</td>
+                    <td class="px-4 py-3 text-right space-x-2 bg-white">
+                        <button onclick="viewCard('${f.name}', '${f.batch}')" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-900 font-semibold text-[10px] rounded transition">
                             <i class="fa-solid fa-eye"></i> View Card
                         </button>
                         <button onclick="downloadPdf('${f.name}', '${f.batch}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[10px] rounded transition">
