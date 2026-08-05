@@ -28,7 +28,7 @@
                 <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs">J</div>
                 <div class="overflow-hidden">
                     <p class="text-xs font-semibold text-white truncate">John Doe</p>
-                    <p class="text-[10px] text-slate-400 truncate">trainee@mcctest.edu</p>
+                    <p class="text-[10px] text-slate-400 truncate">PID-2026-8891</p>
                 </div>
             </div>
         </div>
@@ -59,12 +59,12 @@
                         <div class="border border-gray-200 rounded-xl overflow-hidden hover:border-indigo-400 transition group cursor-pointer" onclick="showProgramDetail()">
                             <div class="h-28 bg-slate-200 flex items-center justify-center relative">
                                 <i class="fa-solid fa-image text-slate-400 text-3xl"></i>
-                                <button class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-white border border-gray-300 text-xs font-semibold text-gray-700 rounded-lg shadow hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition" onclick="event.stopPropagation(); showProgramDetail()">
+                                <button class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-white border border-gray-300 text-xs font-semibold text-gray-700 rounded-lg shadow opacity-0 group-hover:opacity-100 transition hover:bg-indigo-600 hover:text-white hover:border-indigo-600" onclick="event.stopPropagation(); showProgramDetail()">
                                     view
                                 </button>
                             </div>
                             <div class="p-3">
-                                <p class="text-xs font-bold text-gray-900 group-hover:text-indigo-600 transition">NC2-COOKERY &bull; Cookery NC II</p>
+                                <p class="text-xs font-bold text-gray-900 group-hover:text-indigo-600 transition">CB-COOKERY &bull; Cookery CB</p>
                                 <p class="text-[10px] text-gray-500 mt-0.5">Jan 2026 – Jun 2026 &bull; Trainer: Maria Santos</p>
                             </div>
                         </div>
@@ -99,8 +99,8 @@
                             <i class="fa-solid fa-image text-slate-400 text-xl"></i>
                         </div>
                         <div>
-                            <h3 class="text-sm font-bold text-gray-900">NC2-COOKERY &bull; Cookery NC II</h3>
-                            <p class="text-[11px] text-gray-500 mt-0.5">CB | Batch #12 &bull; Jan 2026 – Jun 2026 &bull; Trainer: Maria Santos</p>
+                            <h3 class="text-sm font-bold text-gray-900">CB-COOKERY &bull; Cookery CB</h3>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Community-Based | Batch #12 &bull; Jan 2026 – Jun 2026 &bull; Trainer: Maria Santos</p>
                         </div>
                     </div>
 
@@ -123,55 +123,95 @@
                         <p class="text-[10px] text-gray-400">58% completed</p>
                     </div>
 
-                    <!-- Chart Buttons -->
-                    <div class="flex gap-3 mt-4">
-                        <button onclick="showChart('progress')" class="px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-700 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-chart-bar"></i> View Progress Chart
+                    <!-- Chart Toggle (Modified defaults) -->
+                    <div class="flex mt-4 border border-gray-200 rounded-lg p-1 w-fit bg-gray-50">
+                        <button id="toggle-progress" onclick="showChart('progress')" class="px-4 py-2 bg-transparent text-gray-500 text-xs font-semibold rounded-md hover:text-gray-700 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-bar"></i> Progress Chart
                         </button>
-                        <button onclick="showChart('achievement')" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-50 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-trophy"></i> View Achievement Chart
+                        <button id="toggle-achievement" onclick="showChart('achievement')" class="px-4 py-2 bg-transparent text-gray-500 text-xs font-semibold rounded-md hover:text-gray-700 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-trophy"></i> Achievement Chart
                         </button>
                     </div>
                 </div>
 
-                <!-- Chart Area (hidden until button clicked) -->
-                <div id="chart-area" class="hidden bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                <!-- Chart Area (Added hidden class) -->
+                <div id="chart-area" class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden hidden">
                     <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
                         <div>
                             <h4 class="text-sm font-bold text-gray-900" id="chart-title">Progress Chart</h4>
                             <p class="text-[11px] text-gray-500">NC2-COOKERY &bull; Cookery NC II CB | Batch #12</p>
                             <p class="text-[10px] text-gray-400">Jan 2026 – Jun 2026 &bull; Trainer: Maria Santos</p>
                         </div>
+                        <p class="text-[10px] text-gray-400">Click a PO row to expand</p>
                     </div>
 
-                    <!-- Chart content with PO tabs -->
+                    <!-- Chart content: PO parents, each an expandable dropdown of PO#.# sub-competencies -->
                     <div class="p-6 space-y-5">
                         <!-- Section: Basic -->
                         <div>
                             <h5 class="text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Basic</h5>
-                            <div class="rounded-lg overflow-hidden border border-gray-100">
-                                <div class="divide-y divide-gray-100">
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <div>
-                                            <p class="text-xs font-semibold text-gray-800">PO1: Apply food safety and sanitation principles</p>
-                                            <div class="flex gap-3 mt-1">
-                                                <button onclick="toggleSubtab(this)" class="text-[10px] text-indigo-600 hover:underline font-medium">PO1.1 ▾</button>
-                                                <button onclick="toggleSubtab(this)" class="text-[10px] text-indigo-600 hover:underline font-medium">PO1.2 ▾</button>
-                                            </div>
-                                            <div class="hidden mt-2 ml-2 space-y-1 subtab-content">
-                                                <p class="text-[10px] text-gray-500 pl-2 border-l-2 border-indigo-200">PO1.1 – Identify food safety hazards <span class="ml-2 text-emerald-600 font-semibold">C</span></p>
-                                                <p class="text-[10px] text-gray-500 pl-2 border-l-2 border-indigo-200">PO1.2 – Apply personal hygiene standards <span class="ml-2 text-emerald-600 font-semibold">C</span></p>
-                                            </div>
+                            <div class="rounded-lg overflow-hidden border border-gray-100 divide-y divide-gray-100">
+
+                                <!-- PO1 (expandable) -->
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO1: Make bread</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">2 sub-competencies</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO1.1: Knead dough</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
                                         </div>
-                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO1.2: Make filling</p>
+                                            <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">NYC</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <p class="text-xs font-semibold text-gray-800">PO2: Perform mise en place</p>
-                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                </div>
+
+                                <!-- PO2 (expandable) -->
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO2: Perform mise en place</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">2 sub-competencies</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO2.1: Prepare tools and ingredients</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO2.2: Measure and portion ingredients</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <p class="text-xs font-semibold text-gray-800">PO3: Prepare and cook egg dishes</p>
-                                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">NYC</span>
+                                </div>
+
+                                <!-- PO3 (expandable) -->
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO3: Prepare and cook egg dishes</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">2 sub-competencies</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO3.1: Select and prepare eggs</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO3.2: Cook and plate egg dishes</p>
+                                            <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">NYC</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -180,19 +220,61 @@
                         <!-- Section: Common -->
                         <div>
                             <h5 class="text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Common</h5>
-                            <div class="rounded-lg overflow-hidden border border-gray-100">
-                                <div class="divide-y divide-gray-100">
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <p class="text-xs font-semibold text-gray-800">PO4: Maintain kitchen tools and equipment</p>
-                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                            <div class="rounded-lg overflow-hidden border border-gray-100 divide-y divide-gray-100">
+
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO4: Maintain kitchen tools and equipment</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">2 sub-competencies</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO4.1: Clean and sanitize tools</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO4.2: Store equipment properly</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <p class="text-xs font-semibold text-gray-800">PO5: Provide effective customer service</p>
-                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                </div>
+
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO5: Provide effective customer service</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">1 sub-competency</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO5.1: Respond to customer requests</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <p class="text-xs font-semibold text-gray-800">PO6: Maintain safe and clean environment</p>
-                                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">NYC</span>
+                                </div>
+
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO6: Maintain safe and clean environment</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">2 sub-competencies</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO6.1: Follow workplace safety procedures</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO6.2: Segregate and dispose of waste</p>
+                                            <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">NYC</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -201,19 +283,65 @@
                         <!-- Section: Core -->
                         <div>
                             <h5 class="text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Core</h5>
-                            <div class="rounded-lg overflow-hidden border border-gray-100">
-                                <div class="divide-y divide-gray-100">
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <p class="text-xs font-semibold text-gray-800">PO7: Prepare stocks, sauces, and soups</p>
-                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                            <div class="rounded-lg overflow-hidden border border-gray-100 divide-y divide-gray-100">
+
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO7: Prepare stocks, sauces, and soups</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">2 sub-competencies</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO7.1: Prepare basic stocks</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO7.2: Prepare soups and sauces</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <p class="text-xs font-semibold text-gray-800">PO8: Prepare and cook meat dishes</p>
-                                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">C</span>
+                                </div>
+
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO8: Prepare and cook meat dishes</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">2 sub-competencies</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO8.1: Select and cut meat cuts</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO8.2: Cook meat to standard</p>
+                                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">C</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition">
-                                        <p class="text-xs font-semibold text-gray-800">PO9: Prepare and present desserts</p>
-                                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">NYC</span>
+                                </div>
+
+                                <div>
+                                    <button onclick="togglePO(this)" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 transition text-left">
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 po-chevron transition-transform"></i>
+                                            <span class="text-xs font-semibold text-gray-800">PO9: Prepare and present desserts</span>
+                                        </span>
+                                        <span class="text-[10px] text-gray-400 font-medium">2 sub-competencies</span>
+                                    </button>
+                                    <div class="hidden po-children bg-gray-50/60">
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO9.1: Prepare dessert components</p>
+                                            <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">NYC</span>
+                                        </div>
+                                        <div class="flex items-center justify-between px-4 pl-10 py-2 border-t border-gray-100">
+                                            <p class="text-[11px] text-gray-600">PO9.2: Plate and present desserts</p>
+                                            <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">NYC</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -222,7 +350,7 @@
                         <!-- Remarks -->
                         <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
                             <p class="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">Remarks</p>
-                            <p class="text-xs text-gray-600 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                            <p class="text-xs text-gray-600 leading-relaxed" id="chart-remarks">Trainee is progressing well overall; focus remaining sessions on egg dishes and dessert plating to complete pending competencies.</p>
                         </div>
                     </div>
                 </div>
@@ -247,30 +375,62 @@
 </div>
 
 <script>
+let currentChart = null; // Keep track of which chart is currently open
+
 function showProgramDetail() {
     document.getElementById('view-program-list').classList.add('hidden');
     document.getElementById('view-program-detail').classList.remove('hidden');
     document.getElementById('page-title').textContent = 'Enrolled Programs › Cookery NC II';
 }
+
 function showProgramList() {
     document.getElementById('view-program-detail').classList.add('hidden');
     document.getElementById('view-program-list').classList.remove('hidden');
     document.getElementById('page-title').textContent = 'Enrolled Programs';
-    document.getElementById('chart-area').classList.add('hidden');
 }
+
 function showChart(type) {
-    const area = document.getElementById('chart-area');
-    area.classList.remove('hidden');
-    document.getElementById('chart-title').textContent = type === 'progress' ? 'Progress Chart' : 'Achievement Chart';
-    area.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-function toggleSubtab(btn) {
-    const parent = btn.closest('.flex');
-    const content = parent.querySelector('.subtab-content');
-    if (content) {
-        content.classList.toggle('hidden');
-        btn.textContent = btn.textContent.includes('▾') ? btn.textContent.replace('▾','▸') : btn.textContent.replace('▸','▾');
+    const chartArea = document.getElementById('chart-area');
+    const progressBtn = document.getElementById('toggle-progress');
+    const achievementBtn = document.getElementById('toggle-achievement');
+
+    const activeClass = "px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-md transition flex items-center gap-1.5";
+    const inactiveClass = "px-4 py-2 bg-transparent text-gray-500 text-xs font-semibold rounded-md hover:text-gray-700 transition flex items-center gap-1.5";
+
+    // If the same chart button is clicked, hide the chart area (Toggle off)
+    if (currentChart === type) {
+        chartArea.classList.add('hidden');
+        progressBtn.className = inactiveClass;
+        achievementBtn.className = inactiveClass;
+        currentChart = null;
+        return;
     }
+
+    // Otherwise, show the chart area and update classes
+    chartArea.classList.remove('hidden');
+    currentChart = type;
+
+    if (type === 'progress') {
+        progressBtn.className = activeClass;
+        achievementBtn.className = inactiveClass;
+        
+        document.getElementById('chart-title').textContent = 'Progress Chart';
+        document.getElementById('chart-remarks').textContent = 'Trainee is progressing well overall; focus remaining sessions on egg dishes and dessert plating to complete pending competencies.';
+    } else {
+        achievementBtn.className = activeClass;
+        progressBtn.className = inactiveClass;
+        
+        document.getElementById('chart-title').textContent = 'Achievement Chart';
+        document.getElementById('chart-remarks').textContent = 'Assessment results are provisional pending final evaluation of remaining NYC sub-competencies.';
+    }
+}
+
+function togglePO(btn) {
+    const wrapper = btn.parentElement;
+    const children = wrapper.querySelector('.po-children');
+    const chevron = btn.querySelector('.po-chevron');
+    children.classList.toggle('hidden');
+    chevron.classList.toggle('rotate-90');
 }
 </script>
 </body>
