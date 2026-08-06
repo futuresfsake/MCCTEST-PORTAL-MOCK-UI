@@ -3,59 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCCTEST SkillTrack - Registrar Dashboard</title>
+    <title>MCCTEST Portal - Registrar Office Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-gray-50 font-sans antialiased">
+<body class="bg-gray-100 font-sans antialiased m-0 p-0">
 
-    <div class="flex h-screen overflow-hidden">
-
-        <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col hidden md:flex">
-            <div class="p-6 border-b border-slate-800">
-                <h1 class="text-xl font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-graduation-cap text-indigo-500"></i> SkillTrack
-                </h1>
+    <div class="flex h-screen w-screen overflow-hidden">
+        <!-- Direct Embedded Sidebar -->
+        <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0">
+            <div class="p-5 border-b border-slate-800 bg-slate-950">
+                <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> MCCTEST PORTAL</h1>
                 <p class="text-xs text-slate-400 mt-1">Registrar Office Portal</p>
             </div>
             
-            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
-                <a href="#" class="flex items-center gap-3 px-4 py-3 bg-indigo-600 text-white rounded-lg font-medium text-sm">
-                    <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
-                </a>
-                <a href="enrollment-process.html" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-lg text-sm transition">
-                    <i class="fa-solid fa-id-card w-5 text-slate-400"></i> Enrollment Encoding
-                </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-lg text-sm transition">
-                    <i class="fa-solid fa-receipt w-5 text-slate-400"></i> Payment & OR Log
-                </a>
-                <a href="uniform-id-distribution.html" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-lg text-sm transition">
-                    <i class="fa-solid fa-shirt w-5 text-slate-400"></i> Uniform & ID Checklist
-                </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-lg text-sm transition">
-                    <i class="fa-solid fa-circle-check w-5 text-slate-400"></i> Clearance Approval
-                </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-lg text-sm transition">
-                    <i class="fa-solid fa-user-slash w-5 text-slate-400"></i> Drop-Out & Returns
-                </a>
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+                <a href="dashboard.html" id="nav-dashboard" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+                <a href="enrollment-process.html" id="nav-enrollment" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-id-card w-4"></i> Enrollment</a>
+                <a href="requirements-checklist.html" id="nav-requirements" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Requirements Checklist</a>
+                <a href="payment-or-log.html" id="nav-payment" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-receipt w-4"></i> Payment or Log</a>
+                <a href="uniform-id-distribution.html" id="nav-uniform" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-shirt w-4"></i> Uniform ID Distribution</a>
+                <a href="uniform-stock-inventory.html" id="nav-inventory" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-boxes-stacked w-4"></i> Uniform Stock Inventory</a>
+                <a href="clearance-approval.html" id="nav-clearance" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-circle-check w-4"></i> Clearance Approval</a>
+                <a href="dropout-process.html" id="nav-dropout" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-user-slash w-4"></i> Dropout Process</a>
+                <a href="student-information-bar.html" id="nav-studentinfo" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-address-book w-4"></i> Student Information Bar</a>
             </nav>
 
-            <div class="p-4 border-t border-slate-800">
-                <div class="flex items-center gap-3 px-4 py-2">
-                    <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-sm">R</div>
-                    <div class="overflow-hidden">
-                        <p class="text-sm font-medium text-white truncate">Reg. Officer</p>
-                        <p class="text-xs text-slate-400 truncate">registrar@mcctest.edu</p>
-                    </div>
+            <div class="p-4 border-t border-slate-800 bg-slate-950">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs">R</div>
+                    <div class="overflow-hidden"><p class="text-xs font-semibold text-white truncate">Registrar Officer</p><p class="text-[10px] text-slate-400 truncate">registrar@mcctest.edu</p></div>
                 </div>
             </div>
         </aside>
 
-        <main class="flex-1 flex flex-col overflow-y-auto">
-            
-            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-10">
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
                 <div class="flex items-center gap-4">
-                    <h2 class="text-lg font-semibold text-gray-800">Registrar Control Center</h2>
+                    <h2 class="text-base font-bold text-gray-800">Registrar Control Center</h2>
                 </div>
                 <div class="flex items-center gap-4">
                     <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
@@ -64,7 +50,7 @@
                 </div>
             </header>
 
-            <div class="p-8 space-y-8">
+            <div class="flex-1 overflow-y-auto p-8 space-y-8 bg-gray-50">
 
                 <div class="bg-indigo-900 rounded-2xl p-6 text-white shadow-lg flex justify-between items-center">
                     <div>
@@ -192,7 +178,6 @@
 
             </div>
         </main>
-
     </div>
 
 </body>
