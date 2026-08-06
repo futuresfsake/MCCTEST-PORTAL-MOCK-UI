@@ -12,7 +12,7 @@
     <!-- Sidebar -->
     <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0 border-r border-slate-800">
         <div class="p-5 border-b border-slate-800 bg-slate-950">
-            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i>MCCTEST Portal</h1>
             <p class="text-xs text-slate-400 mt-1">Trainer / Instructor Portal</p>
         </div>
         <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
@@ -22,13 +22,14 @@
             <a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-clipboard-user w-4"></i> Attendance Tracking</a>
             <a href="grading.html" class="flex items-center gap-3 px-3 py-2.5 bg-slate-800 text-white rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Competency Grading</a>
             <a href="charts.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-line w-4"></i> Progress & Achievement</a>
+            <a href="clearance-toggling.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-toggle-on w-4"></i> Clearance Toggling</a>
         </nav>
         <div class="p-4 border-t border-slate-800 bg-slate-950 relative">
             <div id="profileMenu" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1 text-xs z-50">
                 <a href="profile.html" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-user-gear text-indigo-400"></i> Profile Settings</a>
                 <a href="profile.html#settings" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-sliders text-indigo-400"></i> Account Preferences</a>
                 <hr class="border-slate-800 my-1">
-                <a href="../LandingPage.html" class="flex items-center gap-2 px-3 py-2 hover:bg-red-950/30 text-red-400 rounded-lg transition"><i class="fa-solid fa-power-off"></i> Logout</a>
+                <a href="file:///C:/Users/gonza/OneDrive/Desktop/W/Acads/Academic%20Years/Year%203%20Summer/Capstone/Repo/MCCTEST-PORTAL-MOCK-UI/LandingPage.html" class="flex items-center gap-2 px-3 py-2 hover:bg-red-950/30 text-red-400 rounded-lg transition"><i class="fa-solid fa-power-off"></i> Logout</a>
             </div>
             <div class="flex items-center justify-between">
                 <button onclick="toggleProfileMenu()" class="flex items-center gap-3 text-left hover:opacity-80 transition focus:outline-none">
@@ -38,7 +39,7 @@
                         <p id="sidebarEmail" class="text-[10px] text-slate-400 truncate">trainer@mcctest.edu</p>
                     </div>
                 </button>
-                <a href="../LandingPage.html" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-power-off"></i></a>
+                <a href="file:///C:/Users/gonza/OneDrive/Desktop/W/Acads/Academic%20Years/Year%203%20Summer/Capstone/Repo/MCCTEST-PORTAL-MOCK-UI/LandingPage.html" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-power-off"></i></a>
             </div>
         </div>
     </aside>
@@ -53,7 +54,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-[10px] font-semibold text-slate-600 mb-1 uppercase">Target Training Batch</label>
-                        <select id="gradeBatchSelect" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <select id="gradeBatchSelect" onchange="renderGradingGrid()" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
                             <option value="101">Batch 101 (CSS NC2)</option>
                             <option value="102">Batch 102 (Web Dev NC3)</option>
                         </select>
@@ -96,55 +97,312 @@
             document.getElementById('profileMenu').classList.toggle('hidden');
         }
 
-        const traineesList = ['Mason, Justin', 'Smith, Emily', 'Johnson, Mark', 'Williams, Sarah'];
+        // Updated trainee list with more students
+        const traineesList = {
+            '101': ['Mason, Justin', 'Smith, Emily', 'Johnson, Mark', 'Williams, Sarah', 'Brown, Michael', 'Davis, Jessica', 'Wilson, Robert', 'Taylor, Amanda'],
+            '102': ['Davis, Robert', 'Brown, Jessica', 'Wilson, David', 'Taylor, Amanda', 'Miller, Jennifer', 'Anderson, Thomas', 'Jones, Lisa', 'Garcia, Christopher']
+        };
+
+        function getTraineesForBatch(batch) {
+            return traineesList[batch] || [];
+        }
+
+        // Default competency data - same as in charts.html
+        const defaultCompetencyData = {
+            'Basic': [
+                { id: 1, title: 'Participate in workplace communication' },
+                { id: 2, title: 'Work in team environment' }
+            ],
+            'Common': [
+                { id: 3, title: 'Apply quality standards' },
+                { id: 4, title: 'Perform computer operations' },
+                { id: 5, title: 'Perform mensuration and calculation' }
+            ],
+            'Core': [
+                { id: 6, title: 'Install and configure computer systems' },
+                { id: 7, title: 'Set up computer networks' }
+            ]
+        };
+
+        // Load competency data from localStorage (shared with charts.html)
+        function getCompetencyData() {
+            const data = localStorage.getItem('competencyData');
+            if (data) {
+                try {
+                    return JSON.parse(data);
+                } catch (e) {
+                    return defaultCompetencyData;
+                }
+            }
+            return defaultCompetencyData;
+        }
+
+        // Use a simple localStorage approach that works in all browsers
+        function saveGradingData(gradingData) {
+            try {
+                localStorage.setItem('gradingData', JSON.stringify(gradingData));
+                console.log('✅ Grading data saved to localStorage:', gradingData);
+            } catch (e) {
+                console.error('Failed to save grading data:', e);
+            }
+        }
+
+        function getGradingData() {
+            try {
+                const data = localStorage.getItem('gradingData');
+                if (data) {
+                    const parsed = JSON.parse(data);
+                    console.log('✅ Grading data loaded from localStorage:', parsed);
+                    return parsed;
+                }
+            } catch (e) {
+                console.error('Failed to load grading data:', e);
+            }
+            return {};
+        }
+
+        // grades keyed by a slug of the title for stability
+        function slugifyTitle(title) {
+            return String(title)
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'unit';
+        }
+
+        function gradeKeyFor(category, unit) {
+            return `${category}-${slugifyTitle(unit.title)}`;
+        }
+
+        // Pre-populate demo data with some students having all C grades
+        function getDemoGradingData() {
+            const demoData = {};
+            const categories = ['Basic', 'Common', 'Core'];
+            
+            // For Batch 101
+            demoData['101'] = {};
+            const trainees101 = getTraineesForBatch('101');
+            const competencies101 = getCompetencyData();
+            
+            trainees101.forEach((name, index) => {
+                const traineeKey = name.replace(/[^a-zA-Z0-9]/g, '');
+                demoData['101'][traineeKey] = {};
+                
+                // Make first 3 students have all C grades
+                const hasAllC = index < 3;
+                
+                categories.forEach(category => {
+                    const units = competencies101[category] || [];
+                    units.forEach(unit => {
+                        const key = gradeKeyFor(category, unit);
+                        demoData['101'][traineeKey][key] = hasAllC ? 'C' : 'NYC';
+                    });
+                });
+            });
+            
+            // For Batch 102
+            demoData['102'] = {};
+            const trainees102 = getTraineesForBatch('102');
+            const competencies102 = getCompetencyData();
+            
+            trainees102.forEach((name, index) => {
+                const traineeKey = name.replace(/[^a-zA-Z0-9]/g, '');
+                demoData['102'][traineeKey] = {};
+                
+                // Make first 3 students have all C grades
+                const hasAllC = index < 3;
+                
+                categories.forEach(category => {
+                    const units = competencies102[category] || [];
+                    units.forEach(unit => {
+                        const key = gradeKeyFor(category, unit);
+                        demoData['102'][traineeKey][key] = hasAllC ? 'C' : 'NYC';
+                    });
+                });
+            });
+            
+            return demoData;
+        }
 
         function renderGradingGrid() {
             const category = document.getElementById('unitCategorySelect').value;
-            const competencies = JSON.parse(localStorage.getItem('competencyData')) || {
-                'Basic': [{ title: 'Unit 1' }],
-                'Common': [{ title: 'Unit 1' }, { title: 'Unit 2' }, { title: 'Unit 3' }],
-                'Core': [{ title: 'Unit 1' }, { title: 'Unit 2' }]
-            };
-
+            const competencies = getCompetencyData();
             const units = competencies[category] || [];
+            const batchKey = document.getElementById('gradeBatchSelect').value;
+            const trainees = getTraineesForBatch(batchKey);
+            
+            // Load saved grading data
+            let gradingData = getGradingData();
+            
+            // If no data exists, load demo data
+            if (Object.keys(gradingData).length === 0) {
+                gradingData = getDemoGradingData();
+                saveGradingData(gradingData);
+                console.log('🔄 Loaded demo data with first 3 students having all C grades');
+            }
+            
+            const batchData = gradingData[batchKey] || {};
 
             // Render Headers
             const headerRow = document.getElementById('gradingHeaderRow');
-            headerRow.innerHTML = `
-                <th class="p-3 font-bold border-r border-slate-800 bg-white sticky left-0 z-10 w-64">Trainee Name</th>
-                ${units.length > 0 ? units.map((u, i) => `
-                    <th class="p-2 font-semibold text-center border-r border-slate-800 min-w-[140px]" title="${u.title}">
-                        Unit ${i + 1}
-                        <div class="text-[9px] font-normal text-slate-500 truncate max-w-[130px] mx-auto">${u.title}</div>
-                    </th>
-                `).join('') : '<th class="p-3 text-center text-slate-500">No units configured in Progress Chart for this category</th>'}
-            `;
+            if (units.length === 0) {
+                headerRow.innerHTML = `
+                    <th class="p-3 font-bold border-r border-slate-200 bg-white sticky left-0 z-10 w-64">Trainee Name</th>
+                    <th class="p-3 text-center text-slate-500">No units configured. Go to Progress & Achievement to add competencies.</th>
+                `;
+            } else {
+                headerRow.innerHTML = `
+                    <th class="p-3 font-bold border-r border-slate-200 bg-white sticky left-0 z-10 w-64">Trainee Name</th>
+                    ${units.map((u, i) => `
+                        <th class="p-2 font-semibold text-center border-r border-slate-200 min-w-[140px]" title="${escapeHtml(u.title)}">
+                            Unit ${i + 1}
+                            <div class="text-[9px] font-normal text-slate-500 truncate max-w-[130px] mx-auto">${escapeHtml(u.title)}</div>
+                        </th>
+                    `).join('')}
+                `;
+            }
 
             // Render Body
             const tbody = document.getElementById('gradingBody');
-            tbody.innerHTML = traineesList.map(name => `
-                <tr class="hover:bg-slate-100">
-                    <td class="p-3 text-slate-900 border-r border-slate-200 bg-slate-100 sticky left-0 z-10 font-medium">${name}</td>
-                    ${units.map(() => `
-                        <td class="p-1.5 border-r border-slate-200 text-center bg-white">
-                            <select class="bg-slate-100 border border-slate-300 rounded p-1 text-xs text-slate-900 w-full text-center focus:ring-1 focus:ring-indigo-500">
-                                <option value="C">C</option>
-                                <option value="NYC">NYC</option>
-                            </select>
+            if (units.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="2" class="p-6 text-center text-slate-400 text-xs">
+                            <i class="fa-regular fa-folder-open text-2xl block mb-2"></i>
+                            No competencies found. Please add competencies in the Progress & Achievement page first.
                         </td>
-                    `).join('')}
-                </tr>
-            `).join('');
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = trainees.map((name) => {
+                const traineeKey = name.replace(/[^a-zA-Z0-9]/g, '');
+                const traineeGrades = batchData[traineeKey] || {};
+                
+                // Check if this trainee has all C grades for this category
+                let allC = true;
+                units.forEach(unit => {
+                    const gradeKey = gradeKeyFor(category, unit);
+                    const grade = traineeGrades[gradeKey] || 'NYC';
+                    if (grade !== 'C') allC = false;
+                });
+                
+                return `
+                    <tr class="hover:bg-slate-50 transition ${allC ? 'bg-emerald-50' : ''}">
+                        <td class="p-3 text-slate-900 border-r border-slate-200 bg-slate-50 sticky left-0 z-10 font-medium text-xs">
+                            ${name}
+                            ${allC ? '<span class="ml-2 text-[8px] font-bold text-emerald-600">✓ All C</span>' : ''}
+                        </td>
+                        ${units.map((unit) => {
+                            const gradeKey = gradeKeyFor(category, unit);
+                            const savedGrade = traineeGrades[gradeKey] || 'NYC';
+                            return `
+                                <td class="p-1.5 border-r border-slate-200 text-center bg-white">
+                                    <select class="grade-select bg-slate-100 border border-slate-300 rounded p-1 text-xs text-slate-900 w-full text-center focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none" 
+                                        data-trainee="${traineeKey}" 
+                                        data-gradekey="${gradeKey}"
+                                        onchange="handleGradeChange(this)">
+                                        <option value="C" ${savedGrade === 'C' ? 'selected' : ''}>C</option>
+                                        <option value="NYC" ${savedGrade === 'NYC' ? 'selected' : ''}>NYC</option>
+                                    </select>
+                                </td>
+                            `;
+                        }).join('')}
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function handleGradeChange(select) {
+            const batchKey = document.getElementById('gradeBatchSelect').value;
+            const traineeKey = select.dataset.trainee;
+            const gradeKey = select.dataset.gradekey;
+            const grade = select.value;
+            
+            // Load existing data
+            let gradingData = getGradingData();
+            
+            // Initialize if needed
+            if (!gradingData[batchKey]) {
+                gradingData[batchKey] = {};
+            }
+            if (!gradingData[batchKey][traineeKey]) {
+                gradingData[batchKey][traineeKey] = {};
+            }
+            
+            // Save the grade
+            gradingData[batchKey][traineeKey][gradeKey] = grade;
+            saveGradingData(gradingData);
+            
+            // Update status
+            const status = document.getElementById('saveStatus');
+            status.textContent = '✓ Grade auto-saved!';
+            status.className = 'text-xs font-semibold text-emerald-600';
+            
+            setTimeout(() => {
+                status.textContent = '';
+            }, 2000);
+            
+            console.log('✅ Grade saved:', { batch: batchKey, trainee: traineeKey, key: gradeKey, grade: grade });
+            
+            // Re-render to update the "All C" badge
+            renderGradingGrid();
         }
 
         function saveGrading() {
+            const batchKey = document.getElementById('gradeBatchSelect').value;
+            let gradingData = getGradingData();
+            
+            if (!gradingData[batchKey]) {
+                gradingData[batchKey] = {};
+            }
+
+            // Collect all grades from the table
+            const selects = document.querySelectorAll('.grade-select');
+            selects.forEach(select => {
+                const traineeKey = select.dataset.trainee;
+                const gradeKey = select.dataset.gradekey;
+                const grade = select.value;
+                
+                if (!gradingData[batchKey][traineeKey]) {
+                    gradingData[batchKey][traineeKey] = {};
+                }
+                gradingData[batchKey][traineeKey][gradeKey] = grade;
+            });
+
+            saveGradingData(gradingData);
+
             const status = document.getElementById('saveStatus');
-            status.textContent = 'Competency grades successfully saved!';
-            setTimeout(() => { status.textContent = ''; }, 3000);
+            status.textContent = '✅ Competency grades successfully saved!';
+            status.className = 'text-xs font-semibold text-emerald-600';
+            
+            setTimeout(() => {
+                status.textContent = '';
+            }, 3000);
+            
+            renderGradingGrid();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            // Check if data exists, if not load demo data
+            let existingData = getGradingData();
+            if (Object.keys(existingData).length === 0) {
+                const demoData = getDemoGradingData();
+                saveGradingData(demoData);
+                console.log('🔄 Loaded demo data with first 3 students having all C grades');
+            }
+            
             renderGradingGrid();
+            
             const profile = JSON.parse(localStorage.getItem('trainerProfile')) || {};
             if(profile.name) document.getElementById('sidebarName').textContent = profile.name;
             if(profile.email) document.getElementById('sidebarEmail').textContent = profile.email;
