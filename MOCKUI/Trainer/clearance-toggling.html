@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clearance Toggling - Trainer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 font-sans antialiased m-0 p-0 h-screen w-screen overflow-hidden flex">
+    
+    <!-- Sidebar -->
+    <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0 border-r border-slate-800">
+        <div class="p-5 border-b border-slate-800 bg-slate-950">
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i>MCCTEST Portal</h1>
+            <p class="text-xs text-slate-400 mt-1">Trainer / Instructor Portal</p>
+        </div>
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-bullhorn w-4"></i> Dashboard & Announcements</a>
+            <a href="class-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-users-rectangle w-4"></i> Class Management</a>
+            <a href="file-management.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-folder-open w-4"></i> File Management</a>
+            <a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-clipboard-user w-4"></i> Attendance Tracking</a>
+            <a href="grading.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Competency Grading</a>
+            <a href="charts.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-line w-4"></i> Progress & Achievement</a>
+            <a href="clearance-toggling.html" class="flex items-center gap-3 px-3 py-2.5 bg-slate-800 text-white rounded-lg transition"><i class="fa-solid fa-toggle-on w-4"></i> Clearance Toggling</a>
+        </nav>
+        <div class="p-4 border-t border-slate-800 bg-slate-950 relative">
+            <div id="profileMenu" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1 text-xs z-50">
+                <a href="profile.html" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-user-gear text-indigo-400"></i> Profile Settings</a>
+                <a href="profile.html#settings" class="flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-slate-200 rounded-lg transition"><i class="fa-solid fa-sliders text-indigo-400"></i> Account Preferences</a>
+                <hr class="border-slate-800 my-1">
+                <a href="../LandingPage.html" class="flex items-center gap-2 px-3 py-2 hover:bg-red-950/30 text-red-400 rounded-lg transition"><i class="fa-solid fa-power-off"></i> Logout</a>
+            </div>
+            <div class="flex items-center justify-between">
+                <button onclick="toggleProfileMenu()" class="flex items-center gap-3 text-left hover:opacity-80 transition focus:outline-none">
+                    <div id="sidebarAvatar" class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs bg-cover bg-center">J</div>
+                    <div class="overflow-hidden">
+                        <p id="sidebarName" class="text-xs font-semibold text-white truncate">John Doe</p>
+                        <p id="sidebarEmail" class="text-[10px] text-slate-400 truncate">trainer@mcctest.edu</p>
+                    </div>
+                </button>
+                <a href="../LandingPage.html" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-power-off"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto bg-white text-slate-900">
+        <div class="max-w-6xl mx-auto space-y-6">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-slate-900">Clearance Toggling Console</h2>
+                <span class="text-xs text-slate-500">Manage trainee certifications and clearances</span>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-lg space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-1 uppercase">Select Training Batch</label>
+                        <select id="clearanceBatch" onchange="renderClearanceTable()" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="101">Batch 101 (CSS NC2)</option>
+                            <option value="102">Batch 102 (Web Dev NC3)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="refreshClearanceData()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate"></i> Refresh Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-left text-xs text-slate-900 border-collapse">
+                        <thead class="bg-slate-100 text-slate-500 border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Trainee Name</th>
+                                <th class="px-4 py-3 font-bold text-center">Compliance %</th>
+                                <th class="px-4 py-3 font-bold text-center">Competency Status</th>
+                                <th class="px-4 py-3 font-bold text-center">Clearance Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clearanceTableBody" class="divide-y divide-slate-200 bg-white">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-between items-center pt-2">
+                    <span id="clearanceStatus" class="text-xs font-semibold text-emerald-600"></span>
+                    <button onclick="saveClearanceData()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition shadow flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Clearance Status
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleProfileMenu() {
+            document.getElementById('profileMenu').classList.toggle('hidden');
+        }
+
+        // Synchronized trainee list with other files
+        const trainees = {
+            '101': ['Mason, Justin', 'Smith, Emily', 'Johnson, Mark', 'Williams, Sarah', 'Brown, Michael', 'Davis, Jessica', 'Wilson, Robert', 'Taylor, Amanda'],
+            '102': ['Davis, Robert', 'Brown, Jessica', 'Wilson, David', 'Taylor, Amanda', 'Miller, Jennifer', 'Anderson, Thomas', 'Jones, Lisa', 'Garcia, Christopher']
+        };
+
+        function getTraineesForBatch(batch) {
+            return trainees[batch] || [];
+        }
+
+        // Load competency data
+        function getCompetencyData() {
+            const data = localStorage.getItem('competencyData');
+            if (data) {
+                try {
+                    return JSON.parse(data);
+                } catch (e) {
+                    return {};
+                }
+            }
+            return {};
+        }
+
+        // Load grading data
+        function getGradingData() {
+            const data = localStorage.getItem('gradingData');
+            if (data) {
+                try {
+                    return JSON.parse(data);
+                } catch (e) {
+                    return {};
+                }
+            }
+            return {};
+        }
+
+        // Load attendance records
+        function getAttendanceRecords() {
+            const data = localStorage.getItem('attendanceRecords');
+            if (data) {
+                try {
+                    return JSON.parse(data);
+                } catch (e) {
+                    return {};
+                }
+            }
+            return {};
+        }
+
+        // Load clearance data
+        function getClearanceData() {
+            const data = localStorage.getItem('clearanceData');
+            if (data) {
+                try {
+                    return JSON.parse(data);
+                } catch (e) {
+                    return {};
+                }
+            }
+            return {};
+        }
+
+        function saveClearanceData() {
+            const batch = document.getElementById('clearanceBatch').value;
+            const clearanceData = getClearanceData();
+            
+            // Collect all toggle states
+            const toggles = document.querySelectorAll('.clearance-toggle');
+            if (!clearanceData[batch]) clearanceData[batch] = {};
+            
+            toggles.forEach(toggle => {
+                const traineeKey = toggle.dataset.trainee;
+                clearanceData[batch][traineeKey] = toggle.checked;
+            });
+
+            localStorage.setItem('clearanceData', JSON.stringify(clearanceData));
+
+            const status = document.getElementById('clearanceStatus');
+            status.textContent = '✓ Clearance statuses successfully saved!';
+            status.className = 'text-xs font-semibold text-emerald-600';
+            setTimeout(() => { status.textContent = ''; }, 3000);
+        }
+
+        // FIX: this MUST match slugifyTitle()/gradeKeyFor() in grading.html
+        // exactly. The previous version built lookup keys from the array
+        // index (`Common-0`) while grading.html saves them keyed by the
+        // competency's numeric id (`Common-3`) - those never matched, so
+        // every trainee's competency status here always read as NYC no
+        // matter what was actually graded. Keying off a slug of the title
+        // keeps both pages in agreement even if charts.html reorders,
+        // adds, or removes competencies elsewhere.
+        function slugifyTitle(title) {
+            return String(title)
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'unit';
+        }
+
+        function gradeKeyFor(category, unit) {
+            return `${category}-${slugifyTitle(unit.title)}`;
+        }
+
+        function calculateCompetencyStatus(traineeKey, batch) {
+            const gradingData = getGradingData();
+            const batchData = gradingData[batch] || {};
+            const traineeGrades = batchData[traineeKey] || {};
+            const competencyData = getCompetencyData();
+            
+            // Default competencies if none exist
+            const defaultData = {
+                'Basic': [
+                    { id: 1, title: 'Participate in workplace communication' },
+                    { id: 2, title: 'Work in team environment' }
+                ],
+                'Common': [
+                    { id: 3, title: 'Apply quality standards' },
+                    { id: 4, title: 'Perform computer operations' },
+                    { id: 5, title: 'Perform mensuration and calculation' }
+                ],
+                'Core': [
+                    { id: 6, title: 'Install and configure computer systems' },
+                    { id: 7, title: 'Set up computer networks' }
+                ]
+            };
+
+            // Use actual competency data or fallback to default
+            const compData = Object.keys(competencyData).length > 0 ? competencyData : defaultData;
+            
+            // Get all grades across all categories
+            let allGrades = [];
+            let totalUnits = 0;
+            
+            ['Basic', 'Common', 'Core'].forEach(category => {
+                const units = compData[category] || [];
+                units.forEach((unit) => {
+                    totalUnits++;
+                    const gradeKey = gradeKeyFor(category, unit);
+                    const grade = traineeGrades[gradeKey] || 'NYC';
+                    allGrades.push(grade);
+                });
+            });
+
+            if (totalUnits === 0 || allGrades.length === 0) {
+                return { status: 'NYC', allC: false };
+            }
+
+            const allC = allGrades.every(grade => grade === 'C');
+            return { status: allC ? 'C' : 'NYC', allC };
+        }
+
+        function calculateCompliance(traineeName, batch) {
+            const attendanceRecords = getAttendanceRecords();
+            const batchRecords = attendanceRecords[batch] || {};
+            
+            let total = 0, present = 0;
+            
+            Object.keys(batchRecords).forEach(date => {
+                const dayRecords = batchRecords[date];
+                if (dayRecords && dayRecords[traineeName]) {
+                    total++;
+                    if (dayRecords[traineeName] === 'Present') present++;
+                }
+            });
+            
+            // If no records, return 0 (not 0%)
+            return total > 0 ? Math.round((present / total) * 100) : 0;
+        }
+
+        function renderClearanceTable() {
+            const batch = document.getElementById('clearanceBatch').value;
+            const list = getTraineesForBatch(batch);
+            const tbody = document.getElementById('clearanceTableBody');
+            const clearanceData = getClearanceData();
+            const batchClearance = clearanceData[batch] || {};
+
+            tbody.innerHTML = list.map(name => {
+                const traineeKey = name.replace(/[^a-zA-Z0-9]/g, '');
+                const compliance = calculateCompliance(name, batch);
+                const compStatus = calculateCompetencyStatus(traineeKey, batch);
+                const isCleared = batchClearance[traineeKey] || false;
+                
+                // Determine if toggle should be enabled
+                const canToggle = compliance >= 75 && compStatus.allC;
+                
+                // Determine status display
+                let statusDisplay = 'Not Eligible';
+                let statusColor = 'bg-red-100 text-red-700 border-red-200';
+                let statusIcon = 'fa-xmark';
+                
+                if (canToggle) {
+                    statusDisplay = 'Eligible for Clearance';
+                    statusColor = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+                    statusIcon = 'fa-check';
+                } else if (compliance >= 75 && !compStatus.allC) {
+                    statusDisplay = 'Pending Competencies';
+                    statusColor = 'bg-amber-100 text-amber-700 border-amber-200';
+                    statusIcon = 'fa-clock';
+                } else if (compliance < 75 && compliance > 0) {
+                    statusDisplay = 'Low Attendance';
+                    statusColor = 'bg-amber-100 text-amber-700 border-amber-200';
+                    statusIcon = 'fa-clock';
+                } else if (compliance === 0) {
+                    statusDisplay = 'No Attendance Data';
+                    statusColor = 'bg-slate-100 text-slate-700 border-slate-200';
+                    statusIcon = 'fa-circle';
+                }
+
+                const complianceDisplay = compliance > 0 ? compliance + '%' : '0%';
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="px-4 py-3 text-slate-900 font-medium">${name}</td>
+                        <td class="px-4 py-3 text-center">
+                            <span class="font-bold ${compliance >= 75 ? 'text-emerald-600' : compliance > 0 ? 'text-red-600' : 'text-slate-400'}">${complianceDisplay}</span>
+                            <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1">
+                                <div class="bg-indigo-600 h-1.5 rounded-full" style="width: ${compliance}%"></div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${compStatus.allC ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-red-100 text-red-700 border border-red-200'}">
+                                ${compStatus.allC ? 'C - Competent' : 'NYC - Not Yet Competent'}
+                            </span>
+                            ${!compStatus.allC ? `<div class="text-[9px] text-slate-400 mt-1">Complete all competencies</div>` : ''}
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <div class="flex flex-col items-center gap-1">
+                                <span class="px-2 py-0.5 rounded text-[9px] font-semibold ${statusColor} border">
+                                    <i class="fa-solid ${statusIcon} mr-1"></i> ${statusDisplay}
+                                </span>
+                                <label class="relative inline-flex items-center cursor-pointer mt-1 ${!canToggle ? 'opacity-50' : ''}">
+                                    <input type="checkbox" 
+                                        class="clearance-toggle sr-only peer" 
+                                        data-trainee="${traineeKey}"
+                                        ${isCleared ? 'checked' : ''}
+                                        ${canToggle ? '' : 'disabled'}
+                                        onchange="updateClearanceStatus(this)">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all ${canToggle ? 'peer-checked:bg-indigo-600' : 'bg-gray-300 cursor-not-allowed'} ${isCleared ? 'bg-indigo-600' : ''}"></div>
+                                    <span class="text-[10px] text-slate-500 ml-2">
+                                        ${isCleared ? 'Cleared' : (canToggle ? 'Toggle' : 'Locked')}
+                                    </span>
+                                </label>
+                                ${!canToggle && compliance > 0 ? `<div class="text-[8px] text-slate-400 mt-1">Requires 75%+ compliance & all C</div>` : ''}
+                                ${compliance === 0 ? `<div class="text-[8px] text-slate-400 mt-1">No attendance records found</div>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateClearanceStatus(toggle) {
+            const status = document.getElementById('clearanceStatus');
+            status.textContent = 'Changes pending... Click "Save" to confirm.';
+            status.className = 'text-xs font-semibold text-amber-600';
+        }
+
+        function refreshClearanceData() {
+            renderClearanceTable();
+            const status = document.getElementById('clearanceStatus');
+            status.textContent = '✓ Data refreshed successfully!';
+            status.className = 'text-xs font-semibold text-emerald-600';
+            setTimeout(() => { status.textContent = ''; }, 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderClearanceTable();
+
+            const profile = JSON.parse(localStorage.getItem('trainerProfile')) || {};
+            if(profile.name) document.getElementById('sidebarName').textContent = profile.name;
+            if(profile.email) document.getElementById('sidebarEmail').textContent = profile.email;
+            if(profile.avatar) {
+                const el = document.getElementById('sidebarAvatar');
+                el.style.backgroundImage = `url(${profile.avatar})`;
+                el.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

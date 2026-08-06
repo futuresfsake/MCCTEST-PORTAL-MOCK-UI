@@ -12,7 +12,7 @@
     <!-- Sidebar -->
     <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0 border-r border-slate-800">
         <div class="p-5 border-b border-slate-800 bg-slate-950">
-            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i>MCCTEST Portal</h1>
             <p class="text-xs text-slate-400 mt-1">Trainer / Instructor Portal</p>
         </div>
         <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
@@ -22,6 +22,7 @@
             <a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 bg-slate-800 text-white rounded-lg transition"><i class="fa-solid fa-clipboard-user w-4"></i> Attendance Tracking</a>
             <a href="grading.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Competency Grading</a>
             <a href="charts.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-chart-line w-4"></i> Progress & Achievement</a>
+            <a href="clearance-toggling.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-toggle-on w-4"></i> Clearance Toggling</a>
         </nav>
         <div class="p-4 border-t border-slate-800 bg-slate-950 relative">
             <div id="profileMenu" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1 text-xs z-50">
@@ -82,7 +83,7 @@
 
                 <div class="flex justify-between items-center pt-2">
                     <div id="saveFeedback" class="text-xs font-semibold text-slate-900"></div>
-                    <button onclick="saveAttendance()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-black text-xs font-semibold rounded-lg transition shadow flex items-center gap-2">
+                    <button onclick="saveAttendance()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition shadow flex items-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i> Save Attendance
                     </button>
                 </div>
@@ -106,7 +107,7 @@
                 <div class="flex flex-col sm:flex-row items-end gap-4">
                     <div class="flex-1 w-full">
                         <label class="block text-[10px] font-semibold text-slate-600 mb-1 uppercase">Select Batch For Audit Data</label>
-                        <select id="auditBatch" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <select id="auditBatch" onchange="runAudit()" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 text-slate-900 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
                             <option value="101">Batch 101 - Computer Systems Servicing</option>
                             <option value="102">Batch 102 - Web Development NC3</option>
                         </select>
@@ -149,12 +150,13 @@
             document.getElementById('profileMenu').classList.toggle('hidden');
         }
 
+        // Updated trainee list with more students - synchronized with grading.html
         const trainees = {
-            '101': ['Mason, Justin', 'Smith, Emily', 'Johnson, Mark', 'Williams, Sarah'],
-            '102': ['Davis, Robert', 'Brown, Jessica', 'Wilson, David', 'Taylor, Amanda']
+            '101': ['Mason, Justin', 'Smith, Emily', 'Johnson, Mark', 'Williams, Sarah', 'Brown, Michael', 'Davis, Jessica', 'Wilson, Robert', 'Taylor, Amanda'],
+            '102': ['Davis, Robert', 'Brown, Jessica', 'Wilson, David', 'Taylor, Amanda', 'Miller, Jennifer', 'Anderson, Thomas', 'Jones, Lisa', 'Garcia, Christopher']
         };
 
-        let savedDates = JSON.parse(localStorage.getItem('savedAttendanceDates')) || ['2026-05-10', '2026-05-12'];
+        let savedDates = JSON.parse(localStorage.getItem('savedAttendanceDates')) || [];
 
         function loadTraineeList() {
             const batch = document.getElementById('attendanceBatch').value;
@@ -178,11 +180,27 @@
         function saveAttendance() {
             const dateVal = document.getElementById('attendanceDate').value;
             const feedback = document.getElementById('saveFeedback');
+            const batch = document.getElementById('attendanceBatch').value;
+            
             if (!dateVal) {
                 feedback.className = 'text-xs font-semibold text-red-400';
                 feedback.textContent = 'Please select a valid date before saving.';
                 return;
             }
+
+            // Collect attendance data
+            const attendanceData = JSON.parse(localStorage.getItem('attendanceRecords')) || {};
+            if (!attendanceData[batch]) attendanceData[batch] = {};
+            
+            const list = trainees[batch] || [];
+            const records = {};
+            list.forEach((name, idx) => {
+                const status = document.getElementById(`status-${idx}`).value;
+                records[name] = status;
+            });
+            
+            attendanceData[batch][dateVal] = records;
+            localStorage.setItem('attendanceRecords', JSON.stringify(attendanceData));
 
             if (!savedDates.includes(dateVal)) {
                 savedDates.push(dateVal);
@@ -192,13 +210,13 @@
             feedback.className = 'text-xs font-semibold text-emerald-400';
             feedback.textContent = `Attendance for ${dateVal} saved successfully! Calendar updated.`;
             renderCalendar();
+            runAudit();
         }
 
         function renderCalendar() {
             const calendarGrid = document.getElementById('calendarGrid');
             calendarGrid.innerHTML = '';
             
-            // Render demo days 1 to 28
             for (let i = 1; i <= 28; i++) {
                 const dayStr = `2026-05-${i < 10 ? '0' + i : i}`;
                 const isSaved = savedDates.includes(dayStr);
@@ -218,16 +236,52 @@
             const batch = document.getElementById('auditBatch').value;
             const list = trainees[batch] || [];
             const tbody = document.getElementById('auditTableBody');
+            
+            // Load attendance records
+            const attendanceData = JSON.parse(localStorage.getItem('attendanceRecords')) || {};
+            const batchRecords = attendanceData[batch] || {};
+            
+            // Calculate stats for each trainee
+            const stats = list.map(name => {
+                let total = 0, present = 0, absent = 0, late = 0;
+                
+                Object.keys(batchRecords).forEach(date => {
+                    const dayRecords = batchRecords[date];
+                    if (dayRecords && dayRecords[name]) {
+                        total++;
+                        const status = dayRecords[name];
+                        if (status === 'Present') present++;
+                        else if (status === 'Absent') absent++;
+                        else if (status === 'Late') late++;
+                    }
+                });
+                
+                // If no records, set defaults
+                if (total === 0) {
+                    total = 0;
+                    present = 0;
+                    absent = 0;
+                    late = 0;
+                }
+                
+                const compliance = total > 0 ? Math.round((present / total) * 100) : 0;
+                const status = compliance >= 75 ? 'Pass' : (total > 0 ? 'Fail' : 'No Data');
+                const statusColor = status === 'Pass' ? 'bg-emerald-900/30 text-emerald-400 border-emerald-900/50' : 
+                                   status === 'Fail' ? 'bg-red-900/30 text-red-400 border-red-900/50' : 
+                                   'bg-slate-700/30 text-slate-400 border-slate-700/50';
+                
+                return { name, total, present, absent, late, compliance, status, statusColor };
+            });
 
-            tbody.innerHTML = list.map(name => `
+            tbody.innerHTML = stats.map(s => `
                 <tr>
-                    <td class="px-3 py-2.5 text-slate-900 font-medium">${name}</td>
-                    <td class="px-3 py-2.5 text-center">20</td>
-                    <td class="px-3 py-2.5 text-center text-emerald-400 font-semibold">18</td>
-                    <td class="px-3 py-2.5 text-center text-red-400 font-semibold">1</td>
-                    <td class="px-3 py-2.5 text-center text-amber-400 font-semibold">1</td>
-                    <td class="px-3 py-2.5 text-center font-bold text-emerald-400">90%</td>
-                    <td class="px-3 py-2.5 text-center"><span class="bg-emerald-900/30 text-emerald-400 px-2 py-0.5 rounded border border-emerald-900/50 text-[10px]">Pass</span></td>
+                    <td class="px-3 py-2.5 text-slate-900 font-medium">${s.name}</td>
+                    <td class="px-3 py-2.5 text-center">${s.total}</td>
+                    <td class="px-3 py-2.5 text-center text-emerald-400 font-semibold">${s.present}</td>
+                    <td class="px-3 py-2.5 text-center text-red-400 font-semibold">${s.absent}</td>
+                    <td class="px-3 py-2.5 text-center text-amber-400 font-semibold">${s.late}</td>
+                    <td class="px-3 py-2.5 text-center font-bold ${s.compliance >= 75 ? 'text-emerald-400' : s.compliance > 0 ? 'text-red-400' : 'text-slate-400'}">${s.total > 0 ? s.compliance + '%' : 'N/A'}</td>
+                    <td class="px-3 py-2.5 text-center"><span class="${s.statusColor} px-2 py-0.5 rounded border text-[10px]">${s.status}</span></td>
                 </tr>
             `).join('');
         }
@@ -238,7 +292,6 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            // Default date today
             document.getElementById('attendanceDate').value = new Date().toISOString().split('T')[0];
             loadTraineeList();
             renderCalendar();

@@ -12,7 +12,7 @@
     <!-- Sidebar -->
     <aside class="w-72 bg-slate-900 text-slate-300 flex flex-col h-full shadow-lg z-20 flex-shrink-0 border-r border-slate-800">
         <div class="p-5 border-b border-slate-800 bg-slate-950">
-            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i> SkillTrack</h1>
+            <h1 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-indigo-400"></i>MCCTEST Portal</h1>
             <p class="text-xs text-slate-400 mt-1">Trainer / Instructor Portal</p>
         </div>
         <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-xs">
@@ -22,6 +22,7 @@
             <a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-clipboard-user w-4"></i> Attendance Tracking</a>
             <a href="grading.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-list-check w-4"></i> Competency Grading</a>
             <a href="charts.html" class="flex items-center gap-3 px-3 py-2.5 bg-slate-800 text-white rounded-lg transition"><i class="fa-solid fa-chart-line w-4"></i> Progress & Achievement</a>
+            <a href="clearance-toggling.html" class="flex items-center gap-3 px-3 py-2.5 hover:bg-slate-800 text-slate-300 rounded-lg transition"><i class="fa-solid fa-toggle-on w-4"></i> Clearance Toggling</a>
         </nav>
         <div class="p-4 border-t border-slate-800 bg-slate-950 relative">
             <div id="profileMenu" class="hidden absolute bottom-16 left-4 right-4 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl p-2 space-y-1 text-xs z-50">
@@ -44,48 +45,32 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 p-8 overflow-y-auto bg-white text-slate-900 relative">
-        <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-xl p-8 shadow-lg space-y-6">
-            
-            <div class="flex justify-between items-start">
-                <div>
-                    <h2 class="text-2xl font-bold text-slate-900 mb-1">Progress & Achievement Chart Manager</h2>
-                    <p class="text-xs text-indigo-600 font-semibold">Program Code - CSS NC2 | Batch 101</p>
-                </div>
-            </div>
-
-            <!-- Categories Display -->
-            <div id="categoriesContainer" class="space-y-6">
-                <!-- Dynamic Units -->
-            </div>
-
-            <!-- Remarks -->
-            <div class="border border-slate-200 rounded-lg overflow-hidden">
-                <div class="bg-slate-50 px-4 py-3 border-b border-slate-200">
-                    <h3 class="text-sm font-bold text-slate-900">Remarks & Observations</h3>
-                </div>
-                <div class="bg-white p-4">
-                    <textarea placeholder="Enter general batch assessment notes..." class="w-full bg-slate-100 border border-slate-300 rounded p-2 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500" rows="3">All core competency requirements have been configured. Synchronized automatically with Competency Grading workspace.</textarea>
-                </div>
-            </div>
-        </div>
-
-        <!-- Edit Category Modal -->
-        <div id="editCategoryModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col">
-                <div class="bg-slate-50 p-4 border-b border-slate-200 flex justify-between items-center">
-                    <h3 id="modalCategoryTitle" class="text-sm font-bold text-slate-900">Edit Category</h3>
-                    <div class="flex gap-2">
-                        <button onclick="addCompetencyRow()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded transition flex items-center gap-1">
-                            <i class="fa-solid fa-plus"></i> Add Unit Row
-                        </button>
-                        <button onclick="saveAndCloseModal()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-semibold rounded transition">
-                            Save & Close
-                        </button>
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+        <div class="flex-1 overflow-y-auto p-8 bg-gray-50">
+            <div class="max-w-5xl mx-auto space-y-6">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1.5 shadow-sm">
+                        <button id="achievementChartBtn" type="button" onclick="setChartView('achievement')" class="rounded-lg px-4 py-2 text-sm font-semibold transition bg-indigo-600 text-white shadow-sm">Achievement Chart</button>
+                        <button id="progressChartBtn" type="button" onclick="setChartView('progress')" class="rounded-lg px-4 py-2 text-sm font-semibold transition text-slate-600 hover:text-slate-900">Progress Chart</button>
                     </div>
+                    <p class="text-xs text-gray-500">Use the buttons inside each row to add, edit, or remove main and sub-competencies.</p>
                 </div>
-                <div id="modalRowsContainer" class="p-4 space-y-2 bg-slate-50 text-xs max-h-96 overflow-y-auto">
-                    <!-- Dynamic Editable Rows -->
+
+                <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-200">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <h3 id="chartTitle" class="text-sm font-bold text-gray-900">Achievement Chart</h3>
+                                <p id="chartDescription" class="text-[11px] text-gray-500 mt-0.5">Review competency outcomes and drill down into supporting sub-competencies.</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[10px] uppercase tracking-wide text-gray-500">Current View</p>
+                                <p id="chartBadge" class="text-xs font-semibold text-indigo-700">Achievement</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="competencyGroups" class="p-4 space-y-4"></div>
                 </div>
             </div>
         </div>
@@ -96,8 +81,8 @@
             document.getElementById('profileMenu').classList.toggle('hidden');
         }
 
-        // Default competency structure
-        const defaultCompetencies = {
+        // DEFAULT COMPETENCY DATA - This is the source of truth
+        const defaultCompetencyData = {
             'Basic': [
                 { id: 1, title: 'Participate in workplace communication', status: 'C' },
                 { id: 2, title: 'Work in team environment', status: 'C' }
@@ -113,94 +98,312 @@
             ]
         };
 
-        let activeCompetencies = JSON.parse(localStorage.getItem('competencyData')) || defaultCompetencies;
-        let currentEditingCategory = null;
+        // Load or initialize competency data
+        let competencyData = JSON.parse(localStorage.getItem('competencyData')) || defaultCompetencyData;
 
-        function saveCompetencies() {
-            localStorage.setItem('competencyData', JSON.stringify(activeCompetencies));
+        // Save competency data to localStorage
+        function saveCompetencyData() {
+            localStorage.setItem('competencyData', JSON.stringify(competencyData));
         }
 
-        function renderCharts() {
-            const container = document.getElementById('categoriesContainer');
-            container.innerHTML = Object.keys(activeCompetencies).map(cat => `
-                <div class="border border-slate-200 rounded-lg overflow-hidden">
-                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
-                        <h3 class="text-sm font-bold text-slate-900">${cat} Competencies (${activeCompetencies[cat].length} Units)</h3>
-                        <button onclick="openCategoryModal('${cat}')" class="text-indigo-600 hover:text-indigo-500 text-xs font-semibold flex items-center gap-1">
-                            <i class="fa-solid fa-pen-to-square"></i> Edit Category
-                        </button>
-                    </div>
-                    <div class="bg-white divide-y divide-slate-200 text-xs">
-                        ${activeCompetencies[cat].map(item => `
-                            <div class="flex justify-between items-center p-3 hover:bg-slate-100 transition">
-                                <span class="text-slate-700 font-medium">${item.title}</span>
-                                <span class="font-bold px-2.5 py-0.5 rounded text-[10px] ${item.status === 'C' ? 'bg-emerald-100 text-emerald-600 border border-emerald-200' : 'bg-red-100 text-red-600 border border-red-200'}">
-                                    ${item.status === 'C' ? 'C - Competent' : 'NYC - Not Yet Competent'}
-                                </span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
+        // Default chart data structure
+        const defaultChartData = {
+            currentView: 'achievement',
+            achievement: {
+                title: 'Achievement Chart',
+                description: 'Review competency outcomes and drill down into supporting sub-competencies.',
+                badge: 'Achievement',
+                groups: [
+                    {
+                        id: 'basic',
+                        label: 'Basic Competency',
+                        competencies: []
+                    },
+                    {
+                        id: 'common',
+                        label: 'Common Competency',
+                        competencies: []
+                    },
+                    {
+                        id: 'core',
+                        label: 'Core Competency',
+                        competencies: []
+                    }
+                ]
+            },
+            progress: {
+                title: 'Progress Chart',
+                description: 'Track competency progress across the batch and expand each main competency to reveal supporting tasks.',
+                badge: 'Progress',
+                groups: [
+                    {
+                        id: 'basic',
+                        label: 'Basic Competency',
+                        competencies: []
+                    },
+                    {
+                        id: 'common',
+                        label: 'Common Competency',
+                        competencies: []
+                    },
+                    {
+                        id: 'core',
+                        label: 'Core Competency',
+                        competencies: []
+                    }
+                ]
+            }
+        };
 
-        function openCategoryModal(cat) {
-            currentEditingCategory = cat;
-            document.getElementById('modalCategoryTitle').textContent = `Manage ${cat} Units`;
-            renderModalRows();
-            document.getElementById('editCategoryModal').classList.remove('hidden');
-        }
+        // Load chart state
+        let chartState = JSON.parse(localStorage.getItem('trainerChartState')) || defaultChartData;
 
-        function renderModalRows() {
-            const container = document.getElementById('modalRowsContainer');
-            const items = activeCompetencies[currentEditingCategory];
+        // Build chart data from competencyData
+        function buildChartDataFromCompetencies() {
+            const categoryMap = {
+                'Basic': 'basic',
+                'Common': 'common',
+                'Core': 'core'
+            };
 
-            container.innerHTML = items.map((item, index) => `
-                <div class="flex items-center gap-3 bg-slate-950 p-2.5 border border-slate-800 rounded-lg">
-                    <input type="text" value="${item.title}" onchange="updateRowTitle(${index}, this.value)" class="flex-1 bg-slate-900 border border-slate-700 rounded p-1.5 text-slate-200 text-xs outline-none focus:border-indigo-500">
-                    <select onchange="updateRowStatus(${index}, this.value)" class="bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-white">
-                        <option value="C" ${item.status === 'C' ? 'selected' : ''}>C (Competent)</option>
-                        <option value="NYC" ${item.status === 'NYC' ? 'selected' : ''}>NYC (Not Yet Competent)</option>
-                    </select>
-                    <button onclick="deleteRow(${index})" class="text-slate-500 hover:text-red-400 p-1.5"><i class="fa-solid fa-trash"></i></button>
-                </div>
-            `).join('');
-        }
-
-        function updateRowTitle(index, val) {
-            activeCompetencies[currentEditingCategory][index].title = val;
-        }
-
-        function updateRowStatus(index, val) {
-            activeCompetencies[currentEditingCategory][index].status = val;
-        }
-
-        function addCompetencyRow() {
-            activeCompetencies[currentEditingCategory].push({
-                id: Date.now(),
-                title: 'New Unit Competency Title',
-                status: 'C'
+            ['achievement', 'progress'].forEach(view => {
+                chartState[view].groups.forEach(group => {
+                    const categoryName = Object.keys(categoryMap).find(key => categoryMap[key] === group.id);
+                    if (categoryName && competencyData[categoryName]) {
+                        group.competencies = competencyData[categoryName].map((comp, index) => ({
+                            id: `comp-${group.id}-${index}`,
+                            title: comp.title,
+                            subCompetencies: [
+                                { id: `sub-${group.id}-${index}-1`, title: comp.title + ' (Task)', status: comp.status || 'NYC' }
+                            ]
+                        }));
+                    } else {
+                        group.competencies = [];
+                    }
+                });
             });
-            renderModalRows();
+
+            localStorage.setItem('trainerChartState', JSON.stringify(chartState));
         }
 
-        function deleteRow(index) {
-            activeCompetencies[currentEditingCategory].splice(index, 1);
-            renderModalRows();
+        function saveChartState() {
+            localStorage.setItem('trainerChartState', JSON.stringify(chartState));
         }
 
-        function saveAndCloseModal() {
-            saveCompetencies();
-            renderCharts();
-            document.getElementById('editCategoryModal').classList.add('hidden');
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function setChartView(view) {
+            const achievementBtn = document.getElementById('achievementChartBtn');
+            const progressBtn = document.getElementById('progressChartBtn');
+            const title = document.getElementById('chartTitle');
+            const description = document.getElementById('chartDescription');
+            const badge = document.getElementById('chartBadge');
+
+            chartState.currentView = view;
+            const active = chartState[view];
+            achievementBtn.className = view === 'achievement'
+                ? 'rounded-lg px-4 py-2 text-sm font-semibold transition bg-indigo-600 text-white shadow-sm'
+                : 'rounded-lg px-4 py-2 text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+            progressBtn.className = view === 'progress'
+                ? 'rounded-lg px-4 py-2 text-sm font-semibold transition bg-indigo-600 text-white shadow-sm'
+                : 'rounded-lg px-4 py-2 text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+            title.textContent = active.title;
+            description.textContent = active.description;
+            badge.textContent = active.badge;
+            renderChart();
+            saveChartState();
+        }
+
+        function renderChart() {
+            const container = document.getElementById('competencyGroups');
+            const active = chartState[chartState.currentView];
+            
+            if (!active || !active.groups) return;
+
+            container.innerHTML = active.groups.map(group => `
+                <div class="rounded-xl border border-gray-200 bg-slate-50 p-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <h4 class="text-sm font-semibold text-gray-900">${escapeHtml(group.label)}</h4>
+                        <button type="button" onclick="addMainCompetency('${group.id}')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-500">+ Add Main Competency</button>
+                    </div>
+                    <div class="mt-3 space-y-2">
+                        ${group.competencies && group.competencies.length > 0 ? group.competencies.map(competency => `
+                            <div class="rounded-lg border border-gray-200 bg-white">
+                                <button type="button" class="w-full flex items-center justify-between px-4 py-3 text-left" onclick="toggleCompetency(this)">
+                                    <span class="text-sm font-semibold text-gray-800">${escapeHtml(competency.title)}</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xs text-gray-400">${competency.subCompetencies ? competency.subCompetencies.length : 0} ${competency.subCompetencies && competency.subCompetencies.length === 1 ? 'sub-competency' : 'sub-competencies'}</span>
+                                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform"></i>
+                                    </div>
+                                </button>
+                                <div class="hidden border-t border-gray-100 px-4 py-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Competency Details</span>
+                                        <button type="button" onclick="addSubCompetency('${group.id}', '${competency.id}')" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-500">+ Add</button>
+                                    </div>
+                                    <div class="mt-2 space-y-2">
+                                        ${competency.subCompetencies && competency.subCompetencies.length > 0 ? competency.subCompetencies.map(sub => `
+                                            <div class="flex items-center justify-between rounded-md bg-gray-50 px-3 py-2 text-sm text-gray-700">
+                                                <span>${escapeHtml(sub.title)}</span>
+                                                <div class="flex items-center gap-2">
+                                                    <button type="button" onclick="editSubCompetency('${group.id}', '${competency.id}', '${sub.id}')" class="text-[11px] text-indigo-600 hover:text-indigo-500">Edit</button>
+                                                    <button type="button" onclick="deleteSubCompetency('${group.id}', '${competency.id}', '${sub.id}')" class="text-[11px] text-red-500 hover:text-red-600">Delete</button>
+                                                </div>
+                                            </div>
+                                        `).join('') : '<p class="text-xs text-gray-400 italic">No sub-competencies yet.</p>'}
+                                    </div>
+                                    <div class="mt-3 flex gap-2">
+                                        <button type="button" onclick="editMainCompetency('${group.id}', '${competency.id}')" class="rounded-md bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-200">Edit Main</button>
+                                        <button type="button" onclick="deleteMainCompetency('${group.id}', '${competency.id}')" class="rounded-md bg-red-50 px-3 py-1.5 text-[11px] font-semibold text-red-600 hover:bg-red-100">Delete Main</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('') : '<p class="text-xs text-gray-400 italic text-center py-4">No competencies in this category. Add one above.</p>'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCompetency(button) {
+            const panel = button.nextElementSibling;
+            const icon = button.querySelector('i');
+
+            if (!panel || !icon) return;
+
+            const isOpen = !panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', isOpen);
+            icon.classList.toggle('rotate-180', !isOpen);
+        }
+
+        function addMainCompetency(groupId) {
+            const title = prompt('Enter a new main competency title:');
+            if (!title || !title.trim()) return;
+            const active = chartState[chartState.currentView];
+            const group = active.groups.find(item => item.id === groupId);
+            if (!group) return;
+            
+            const newComp = { 
+                id: `comp-${groupId}-${Date.now()}`, 
+                title: title.trim(), 
+                subCompetencies: []
+            };
+            group.competencies.push(newComp);
+            
+            const categoryMap = { 'basic': 'Basic', 'common': 'Common', 'core': 'Core' };
+            const categoryName = categoryMap[groupId];
+            if (categoryName) {
+                if (!competencyData[categoryName]) competencyData[categoryName] = [];
+                competencyData[categoryName].push({
+                    id: Date.now(),
+                    title: title.trim(),
+                    status: 'NYC'
+                });
+                saveCompetencyData();
+            }
+            
+            renderChart();
+            saveChartState();
+        }
+
+        function editMainCompetency(groupId, competencyId) {
+            const active = chartState[chartState.currentView];
+            const group = active.groups.find(item => item.id === groupId);
+            const competency = group?.competencies.find(item => item.id === competencyId);
+            if (!competency) return;
+            const title = prompt('Edit main competency title:', competency.title);
+            if (!title || !title.trim()) return;
+            competency.title = title.trim();
+            
+            const categoryMap = { 'basic': 'Basic', 'common': 'Common', 'core': 'Core' };
+            const categoryName = categoryMap[groupId];
+            if (categoryName && competencyData[categoryName]) {
+                const compIndex = group.competencies.findIndex(c => c.id === competencyId);
+                if (compIndex !== -1 && competencyData[categoryName][compIndex]) {
+                    competencyData[categoryName][compIndex].title = title.trim();
+                    saveCompetencyData();
+                }
+            }
+            
+            renderChart();
+            saveChartState();
+        }
+
+        function deleteMainCompetency(groupId, competencyId) {
+            const active = chartState[chartState.currentView];
+            const group = active.groups.find(item => item.id === groupId);
+            if (!group) return;
+            if (!confirm('Delete this main competency and all its sub-competencies?')) return;
+            
+            const competency = group.competencies.find(item => item.id === competencyId);
+            group.competencies = group.competencies.filter(item => item.id !== competencyId);
+            
+            const categoryMap = { 'basic': 'Basic', 'common': 'Common', 'core': 'Core' };
+            const categoryName = categoryMap[groupId];
+            if (categoryName && competencyData[categoryName] && competency) {
+                const index = competencyData[categoryName].findIndex(c => c.title === competency.title);
+                if (index !== -1) {
+                    competencyData[categoryName].splice(index, 1);
+                    saveCompetencyData();
+                }
+            }
+            
+            renderChart();
+            saveChartState();
+        }
+
+        function addSubCompetency(groupId, competencyId) {
+            const title = prompt('Enter a new sub-competency title:');
+            if (!title || !title.trim()) return;
+            const active = chartState[chartState.currentView];
+            const group = active.groups.find(item => item.id === groupId);
+            const competency = group?.competencies.find(item => item.id === competencyId);
+            if (!competency) return;
+            competency.subCompetencies.push({ id: `sub-${groupId}-${Date.now()}`, title: title.trim(), status: 'NYC' });
+            renderChart();
+            saveChartState();
+        }
+
+        function editSubCompetency(groupId, competencyId, subId) {
+            const active = chartState[chartState.currentView];
+            const group = active.groups.find(item => item.id === groupId);
+            const competency = group?.competencies.find(item => item.id === competencyId);
+            const sub = competency?.subCompetencies.find(item => item.id === subId);
+            if (!sub) return;
+            const title = prompt('Edit sub-competency title:', sub.title);
+            if (!title || !title.trim()) return;
+            sub.title = title.trim();
+            renderChart();
+            saveChartState();
+        }
+
+        function deleteSubCompetency(groupId, competencyId, subId) {
+            const active = chartState[chartState.currentView];
+            const group = active.groups.find(item => item.id === groupId);
+            const competency = group?.competencies.find(item => item.id === competencyId);
+            if (!competency) return;
+            if (!confirm('Delete this sub-competency?')) return;
+            competency.subCompetencies = competency.subCompetencies.filter(item => item.id !== subId);
+            renderChart();
+            saveChartState();
+        }
+
+        function initializeChartData() {
+            buildChartDataFromCompetencies();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            renderCharts();
+            initializeChartData();
+            setChartView(chartState.currentView || 'achievement');
             const profile = JSON.parse(localStorage.getItem('trainerProfile')) || {};
-            if(profile.name) document.getElementById('sidebarName').textContent = profile.name;
-            if(profile.email) document.getElementById('sidebarEmail').textContent = profile.email;
-            if(profile.avatar) {
+            if (profile.name) document.getElementById('sidebarName').textContent = profile.name;
+            if (profile.email) document.getElementById('sidebarEmail').textContent = profile.email;
+            if (profile.avatar) {
                 const el = document.getElementById('sidebarAvatar');
                 el.style.backgroundImage = `url(${profile.avatar})`;
                 el.textContent = '';
